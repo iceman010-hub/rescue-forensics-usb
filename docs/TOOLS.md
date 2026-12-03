@@ -74,6 +74,10 @@ ShellBagsExplorer · SrumECmd · SumECmd · TimeApp · TimelineExplorer · VSCMo
 | Tsurugi Linux | Not scriptable; overlaps CAINE + Kali |
 | HWiNFO portable | Site blocks scripts; it's inside Hiren's |
 | Parrot OS | Overlaps Kali, and has the same Secure Boot problem (not signed) |
+| Kaspersky Rescue Disk | Still updated, but Kaspersky is banned in the US since 2024 |
+| Avast Rescue Disk | Must install Avast first to build it; Avast was fined in 2024 for selling browsing data |
+| Bitdefender / Avira rescue disks | Discontinued |
+| ClamAV portable (run in Hiren's) | Works with Secure Boot on new PCs; not added yet, an option for later |
 
 ## 🔜 Maybe later
 
