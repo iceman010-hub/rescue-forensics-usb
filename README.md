@@ -88,7 +88,7 @@ USB (Ventoy, exFAT)
 │   ├── 02-Backup/         Rescuezilla, Clonezilla
 │   ├── 03-Disk/           ShredOS (wipe)
 │   ├── 04-Diagnostics/    Memtest86+
-│   ├── 06-Antivirus/      Dr.Web LiveDisk (older PCs)
+│   ├── 06-Antivirus/      Dr.Web LiveDisk (Intel 7th gen / 2017 and older)
 │   ├── 07-Forensics/      PALADIN, CAINE, Kali Linux Live (Secure Boot OFF only)
 │   ├── 08-Install/        Windows 11, Ubuntu, Proxmox VE
 │   └── 09-Live/           SystemRescue (Secure Boot OFF only), Tails
@@ -151,7 +151,7 @@ Some I'd add on a bigger stick (not on mine):
 | SystemRescue | ❌ not Secure Boot signed → needs SB off |
 | CAINE | ✅ |
 | Kali Linux Live | ❌ Security Violation → needs SB off |
-| Dr.Web LiveDisk | ⚠️ passes Secure Boot, but black screen: too old for this laptop (use Defender Offline) |
+| Dr.Web LiveDisk | ⚠️ passes Secure Boot, then black screen: Linux 4.13 has no driver for Intel Core Ultra graphics (use Defender Offline) |
 
 ---
 

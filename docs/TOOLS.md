@@ -20,7 +20,7 @@ Legend:
 | 2 | **Clonezilla 3.3.5** | Same job, text menus, faster, more formats | 🔒 | clonezilla.org (NCHC mirror) |
 | 3 | **ShredOS 0.43** | Wipe drives (nwipe). **Destroys data** | 🔒 | github.com/PartialVolume |
 | 4 | **Memtest86+ 9.00** | RAM test | 🔒 | memtest.org |
-| 6 | **Dr.Web LiveDisk 9** | Boot and scan a PC for viruses (free). Rebuilt daily: rerun `fetch.py` for fresh databases. ⚠️ Built on Ubuntu 16.04: black screen on newer laptops | 🔁 MD5 file | free.drweb.com |
+| 6 | **Dr.Web LiveDisk 9** | Boot and scan a PC for viruses (free). Rebuilt daily: rerun `fetch.py` for fresh databases. ⚠️ Linux 4.13 (2017): works up to Intel 7th gen; black screen on Core Ultra | 🔁 MD5 file | free.drweb.com |
 | 7 | **PALADIN 9.4 LTS** | Forensic imaging, write-protected | 🖐️ | sumuri.com ($0 checkout) |
 | 7 | **CAINE 14.0** | Forensic Linux, disks read-only by default | 🔒 | caine-live.net (Parrot mirror, same hash) |
 | 7 | **Kali Linux 2026.3 Live** | Pentest + forensic mode. ⚠️ Secure Boot OFF only | 🔒 | kali.org (torrent) |

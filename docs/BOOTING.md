@@ -113,7 +113,7 @@ Tested on a Dell Latitude 5550:
 | CAINE | ✅ |
 | SystemRescue | ❌ not signed: stops at `grub>` |
 | Kali Linux Live | ❌ blue **Security Violation** screen |
-| Dr.Web LiveDisk | ⚠️ boots, then black screen (2016 Linux, too old for this laptop) |
+| Dr.Web LiveDisk | ⚠️ boots, then black screen (Linux 4.13 from 2017: no Core Ultra graphics driver) |
 | Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
 
 If something fails: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

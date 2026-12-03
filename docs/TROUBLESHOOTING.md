@@ -56,13 +56,22 @@ No. Parrot isn't Secure Boot signed either, and Parrot users see the same
 Security Violation. Kali stays: same problem, more learning material.
 
 ### Black screen after picking a language (Dr.Web LiveDisk)
-- **Cause:** Dr.Web LiveDisk 9 is built on **Ubuntu 16.04** (GRUB 2.02~beta2).
-  Its Linux is too old for new laptops (tested: Dell Latitude 5550).
+- **Cause:** Dr.Web LiveDisk 9 runs **Linux 4.13** (Ubuntu 16.04 base, Sept 2017).
+  That kernel has no graphics driver for newer chips:
+
+  | Graphics | Expected |
+  |---|---|
+  | Intel 7th gen Core (Kaby Lake, 2017) and older | ✅ should work |
+  | Intel 8th gen+ (2018 on) | ⚠️ may black screen |
+  | Intel Core Ultra (2023 on) | ❌ black screen (tested: Dell Latitude 5550) |
+  | AMD Ryzen with built-in graphics | ⚠️ may black screen (needs Linux 4.15+) |
+
+  Check the kernel yourself: mount the ISO, the version string is inside `casper/vmlinuz`.
 - ❌ Didn't help: Failsafe mode, `nomodeset`, `gfxpayload=text`.
 - **Fix:** hold power to turn off. On new PCs use **Microsoft Defender Offline**:
   Windows Security → Virus & threat protection → Scan options →
   **Microsoft Defender Antivirus (offline scan)** → Scan now.
-- Dr.Web still makes sense for older PCs.
+- Dr.Web still makes sense for PCs from 2017 or older.
 
 ### "No bootfile found" in grub2 mode
 - **Cause:** same as above. grub2 mode doesn't get around Secure Boot.
