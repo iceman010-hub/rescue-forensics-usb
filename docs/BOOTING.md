@@ -12,7 +12,8 @@ Use a **one-time** boot menu instead.
    (or run `shutdown /r /o /t 0`)
 3. **Use a device** → pick the USB (often "UEFI: <USB brand>").
 
-📷 *Photo wanted: `docs/images/use-a-device.jpg`*
+![Choose an option: Use a device](images/use-a-device.png)
+*Pick **Use a device**, then the USB. (Image: Microsoft Learn, CC BY 4.0)*
 
 ## Way 2: at power-on
 
@@ -45,8 +46,14 @@ With Secure Boot on, the **first** time Ventoy boots on a PC you see a blue
 4. **Continue** → **Yes** → **Reboot**
 5. Boot the USB again. The Ventoy menu shows up now.
 
-![MokManager enroll key screen](images/mokmanager.png)
-*MokManager "Select Key" screen. Ventoy's looks the same: pick VTOYEFI. (Screenshot: Roderick W. Smith, BSD)*
+First you may see this. It's normal: press **OK**.
+
+![Security Violation](images/ventoy-mok.png)
+
+Then enroll the key (animation):
+
+![Enrolling the Ventoy key](images/ventoy-secure-key.gif)
+*(Screenshots: ventoy.net)*
 
 > ⚠️ The key **stays in that PC's firmware** and tells it to trust Ventoy.
 > Do this on **your own** PCs. On work or client PCs, ask first.
@@ -68,7 +75,12 @@ flowchart TD
 ```
 
 ![Ventoy boot menu](images/ventoy-menu.png)
-*Ventoy's menu in list view (older version). Ours uses tree view, so you see the numbered folders first. (Screenshot: Fedkad, GPLv3)*
+*Ventoy's menu in list view (older version). (Screenshot: Fedkad, GPLv3)*
+
+Ours uses **tree view**, so you see folders first:
+
+![Ventoy tree view](images/ventoy-tree-menu.png)
+*(Screenshot: ventoy.net)*
 
 - **Normal mode** is right 99% of the time.
 - **File checksum** → SHA256 → compare with `ventoy\fetched.json`.

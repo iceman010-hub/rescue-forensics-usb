@@ -9,12 +9,18 @@ Never on someone else's device without permission.
 
 1. Boot PALADIN on a spare PC (or image a spare USB stick).
 2. Plug in a second drive as the **evidence drive**.
-3. Open **PALADIN Toolbox** → **Imager**.
-4. Source: the disk to image. Destination: the evidence drive.
-5. Format **E01**, hash **MD5 + SHA1**, check **Verify**.
-6. When it finishes, write down the hashes.
+3. Open **PALADIN Toolbox** → **Imager** (top of the left list).
+4. **Source**: the disk to image.
+5. **Image Type**: change it from *Device (Clone)* to **E01** (forensic image file).
+6. **Destination**: the evidence drive. **Label**: a case name, e.g. `case001-laptop`.
+7. Check **Verify after creation** → **Start**.
+8. When it finishes, open **Task Logs** and write down the hashes.
 
-📷 *Photo wanted: `docs/images/paladin-desktop.jpg`, `docs/images/paladin-imager.jpg`*
+![PALADIN desktop](images/paladin-toolbox.webp)
+*PALADIN 9 LTS desktop: all tools in one grid. (Image: SUMURI)*
+
+![PALADIN Toolbox Imager](images/paladin-imager.webp)
+*PALADIN Toolbox → Imager. (Screenshot: SUMURI)*
 
 **Next:** open that E01 in **Autopsy** on your PC and look around:
 deleted files, web history, recent documents.

@@ -58,7 +58,8 @@ Ventoy turns the USB into a "drop ISO files here, they boot" drive.
    - **Partition Style** → **GPT**
 6. Click **Install**. Confirm twice.
 
-📷 *Photo wanted: `docs/images/ventoy2disk.png`*
+![Ventoy2Disk](images/ventoy2disk.png)
+*Ventoy2Disk: Device = your USB. Secure Boot + GPT are under **Option**. (Screenshot: ventoy.net)*
 
 **Check:** the USB now shows in File Explorer as a drive named **Ventoy**.
 
@@ -160,7 +161,8 @@ It records the file's SHA256 in `ventoy/fetched.json`.
 > - For `.exe` files: right-click → Properties → **Digital Signatures** tab.
 >   The signer must be the vendor (Exterro, Magnet Forensics…).
 
-📷 *Photo wanted: `docs/images/digital-signature.png`*
+![Digital Signatures tab](images/digital-signature.png)
+*Properties → Digital Signatures. The signer here is the Python Software Foundation. For FTK Imager it should say Exterro, for Magnet tools Magnet Forensics.*
 
 ---
 
