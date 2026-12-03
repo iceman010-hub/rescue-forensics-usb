@@ -111,6 +111,6 @@ Tested on a Dell Latitude 5550:
 | Memtest86+ | ✅ |
 | PALADIN | ✅ |
 | SystemRescue | ❌ not signed: stops at `grub>` |
-| CAINE, Kali, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
+| CAINE, Kali, Dr.Web, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
 
 If something fails: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

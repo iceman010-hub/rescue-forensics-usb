@@ -149,7 +149,7 @@ Some I'd add on a bigger stick (not on mine):
 | Hiren's BootCD PE | ✅ |
 | PALADIN | ✅ |
 | SystemRescue | ❌ not Secure Boot signed → needs SB off |
-| CAINE, Kali | ⬜ not tested yet |
+| CAINE, Kali, Dr.Web LiveDisk | ⬜ not tested yet |
 
 ---
 
