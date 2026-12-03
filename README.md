@@ -8,6 +8,8 @@ repair, backup, disk wipe, RAM test, forensics, OS installers.
 - ✅ Boots on most PCs **without changing BIOS settings** (Secure Boot stays on).
 - ✅ Python scripts download, verify and copy everything for you.
 
+![Our Ventoy main menu](docs/images/ventoy-main-menu.jpg)
+
 ![Boot menu map](docs/images/menu-map.svg)
 
 | CAINE | Kali | Memtest86+ |

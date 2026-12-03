@@ -74,18 +74,30 @@ flowchart TD
     S --> C[File checksum<br/>check the ISO isn't corrupt]
 ```
 
-![Ventoy boot menu](images/ventoy-menu.png)
-*Ventoy's menu in list view (older version). (Screenshot: Fedkad, GPLv3)*
+![Our Ventoy main menu](images/ventoy-main-menu.jpg)
+*Our main menu (Ventoy 1.1.18, Dell Latitude 5550). Numbered folders, made by `menu.py`.*
 
-Ours uses **tree view**, so you see folders first:
+![Inside 7. FORENSICS](images/ventoy-07-forensics.jpg)
+*Inside **7. FORENSICS**: friendly names instead of file names. `[/ISO/07-Forensics/..]` goes back.*
 
-![Ventoy tree view](images/ventoy-tree-menu.png)
-*(Screenshot: ventoy.net)*
+<details>
+<summary>📸 Every folder (click to open)</summary>
+
+| Folder | Photo |
+|---|---|
+| 1. Windows toolkit | ![](images/ventoy-01-winpe.jpg) |
+| 2. Backup + clone | ![](images/ventoy-02-backup.jpg) |
+| 3. Disk wipe | ![](images/ventoy-03-disk.jpg) |
+| 4. Hardware tests | ![](images/ventoy-04-diagnostics.jpg) |
+| 8. Install an OS | ![](images/ventoy-08-install.jpg) |
+| 9. Live systems | ![](images/ventoy-09-live.jpg) |
+
+</details>
 
 - **Normal mode** is right 99% of the time.
 - **File checksum** → SHA256 → compare with `ventoy\fetched.json`.
   Good test if an ISO acts weird.
-- **Esc** goes back. The bottom row lists the hotkeys (F1–F6).
+- **Esc** goes back. **F1** = help, **F3** = switch tree / list view.
 
 ---
 

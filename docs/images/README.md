@@ -6,7 +6,7 @@ Where each image came from: [CREDITS.md](CREDITS.md).
 
 Swap any image for your own photo, keeping the **same file name**.
 Best ones to replace first (no license on the originals):
-`ventoy2disk.png`, `ventoy-tree-menu.png`, `paladin-toolbox.webp`, `paladin-imager.webp`.
+`ventoy2disk.png`, `ventoy-mok.png`, `ventoy-secure-key.gif`, `paladin-toolbox.webp`, `paladin-imager.webp`.
 
 ## Before adding a photo
 - ✂️ Crop out **service tag / serial numbers**, user names, Wi-Fi names.
