@@ -151,7 +151,7 @@ Some I'd add on a bigger stick (not on mine):
 | SystemRescue | ❌ not Secure Boot signed → needs SB off |
 | CAINE | ✅ |
 | Kali Linux Live | ❌ Security Violation → needs SB off |
-| Dr.Web LiveDisk | ⬜ not tested yet |
+| Dr.Web LiveDisk | 🟡 passes Secure Boot, black screen after language pick (testing Safe mode) |
 
 ---
 

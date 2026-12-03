@@ -113,6 +113,7 @@ Tested on a Dell Latitude 5550:
 | CAINE | ✅ |
 | SystemRescue | ❌ not signed: stops at `grub>` |
 | Kali Linux Live | ❌ blue **Security Violation** screen |
-| Dr.Web, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
+| Dr.Web LiveDisk | 🟡 boots, black screen after language pick |
+| Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
 
 If something fails: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
