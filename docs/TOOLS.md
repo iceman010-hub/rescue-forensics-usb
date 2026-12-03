@@ -72,7 +72,7 @@ ShellBagsExplorer · SrumECmd · SumECmd · TimeApp · TimelineExplorer · VSCMo
 | ESET SysRescue | ESET discontinued it (End of Life Sept 2023): no download, no virus updates |
 | Tsurugi Linux | Not scriptable; overlaps CAINE + Kali |
 | HWiNFO portable | Site blocks scripts; it's inside Hiren's |
-| Parrot OS | Too big for what it adds over Kali |
+| Parrot OS | Overlaps Kali, and has the same Secure Boot problem (not signed) |
 
 ## 🔜 Maybe later
 

@@ -22,11 +22,37 @@ Every problem I actually hit while building this, and the fix.
 ### Blue "Security Violation" screen (Kali)
 - **Cause:** Kali's live boot files aren't trusted by Secure Boot.
   The blue screen is **MokManager**, offering to trust a new key or file.
-- **Fix:** press **Enter** on OK, then pick **Reset** / **Continue boot**.
-  ❌ Don't enroll a key or hash you didn't check yourself.
-- To use Kali on your own PC: turn Secure Boot **off** in BIOS, boot Kali,
+- **Fix:** press **Enter** on OK, then pick **Reset**.
+- 🔁 **Continue boot loops** back to the same screen. That's normal.
+  Hold the power button to turn off, then pick Windows in the F12 menu.
+- 🔑 Re-enrolling Ventoy's key (`ENROLL_THIS_KEY_IN_MOKMANAGER.cer`) changes nothing.
+  Ventoy is already trusted; Kali's own boot loader is the unsigned part.
+- To use Kali: turn Secure Boot **off** in BIOS, boot Kali,
   then turn Secure Boot back **on** when done.
-- 💡 For pentest practice, Kali in a VM is easier and safer anyway.
+  On your **own pentest laptop**, leaving it off is fine.
+  Keep it **on** for rescue jobs on other people's PCs.
+- 💡 For daily practice, Kali in a VM is easier.
+
+#### ❓ Why not "Enroll hash" for Kali? The ISO is verified!
+
+The file is genuine (the ISO hash matched Kali's). It's not malware.
+The problem is what it does once trusted:
+
+1. Secure Boot is a **chain**: each step checks the next one's signature.
+2. Kali's GRUB **doesn't check** what it loads next.
+3. Trusted, it will start **anything**, including malware.
+4. The PC trusts that exact file **forever**, from any USB or disk.
+   An attacker could copy the same genuine file and use it to skip Secure Boot.
+
+So enrolling its hash leaves a **permanent hole** in Secure Boot.
+Turning Secure Boot off for an hour is **temporary**, and you know you did it.
+It's also impractical: MokManager probably can't see the file inside the ISO,
+and every Kali update changes it.
+
+#### ❓ Would Parrot OS fix it?
+
+No. Parrot isn't Secure Boot signed either, and Parrot users see the same
+Security Violation. Kali stays: same problem, more learning material.
 *What a `grub>` prompt looks like (old GRUB version, same idea). You're in the boot loader, not Linux. (Screenshot: Krzysztof Burghardt, GPL)*
 
 ### "No bootfile found" in grub2 mode
