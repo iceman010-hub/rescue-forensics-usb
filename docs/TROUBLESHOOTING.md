@@ -18,6 +18,7 @@ Every problem I actually hit while building this, and the fix.
   `grub>` is the **boot loader**, not Linux. Linux never started.
 
 ![GRUB command line](images/grub-prompt.png)
+*What a `grub>` prompt looks like (old GRUB version, same idea). You're in the boot loader, not Linux. (Screenshot: Krzysztof Burghardt, GPL)*
 
 ### Blue "Security Violation" screen (Kali)
 - **Cause:** Kali's live boot files aren't trusted by Secure Boot.
@@ -53,7 +54,15 @@ and every Kali update changes it.
 
 No. Parrot isn't Secure Boot signed either, and Parrot users see the same
 Security Violation. Kali stays: same problem, more learning material.
-*What a `grub>` prompt looks like (old GRUB version, same idea). You're in the boot loader, not Linux. (Screenshot: Krzysztof Burghardt, GPL)*
+
+### Black screen after picking a language (Dr.Web LiveDisk)
+- **Cause:** Dr.Web LiveDisk 9 is built on **Ubuntu 16.04** (GRUB 2.02~beta2).
+  Its Linux is too old for new laptops (tested: Dell Latitude 5550).
+- ❌ Didn't help: Failsafe mode, `nomodeset`, `gfxpayload=text`.
+- **Fix:** hold power to turn off. On new PCs use **Microsoft Defender Offline**:
+  Windows Security → Virus & threat protection → Scan options →
+  **Microsoft Defender Antivirus (offline scan)** → Scan now.
+- Dr.Web still makes sense for older PCs.
 
 ### "No bootfile found" in grub2 mode
 - **Cause:** same as above. grub2 mode doesn't get around Secure Boot.
