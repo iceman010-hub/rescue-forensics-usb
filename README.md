@@ -122,7 +122,7 @@ Some I'd add on a bigger stick (not on mine):
 > They're modified by strangers, which is the same problem as Medicat.
 > Build it yourself from Microsoft's ISO with an open-source script, so you can read what it removes.
 >
-> 🔑 Windows IoT and Tiny11 still need a valid Windows license to activate.
+> 🔑 Windows IoT and Tiny11 still need a valid Windows license to activate. not need btw ( ͡~ ͜ʖ ͡°)
 
 ---
 
