@@ -106,6 +106,26 @@ About 52 GB used, 6 GB free.
 
 ---
 
+## ➕ Add your own
+
+Any ISO works: copy it into a folder, run `py menu.py`, done.
+Some I'd add on a bigger stick (not on mine):
+
+| ISO | Good for | Get it from | Secure Boot |
+|---|---|---|---|
+| 🐧 **Linux Mint** (Cinnamon) | Easiest Linux for Windows users | linuxmint.com | ✅ signed |
+| 🏔️ **Arch Linux** | Build-it-yourself Linux, learn how Linux fits together | archlinux.org | ⚠️ turn off |
+| 🏭 **Windows 11 IoT Enterprise LTSC** | Lean Windows, no Store apps, 10-year support | Microsoft Evaluation Center (90-day eval) | ✅ signed |
+| 🪶 **Tiny11** (lite Windows 11) | Old or low-RAM PCs | Build it yourself: [tiny11builder](https://github.com/ntdevlabs/tiny11builder) + Microsoft's official ISO | ✅ Microsoft boot files |
+
+> ⚠️ **"Lite" Windows:** never download a pre-made lite ISO from a random site.
+> They're modified by strangers, which is the same problem as Medicat.
+> Build it yourself from Microsoft's ISO with an open-source script, so you can read what it removes.
+>
+> 🔑 Windows IoT and Tiny11 still need a valid Windows license to activate.
+
+---
+
 ## ✅ Status
 
 | # | Phase | Status |
