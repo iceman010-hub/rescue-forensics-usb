@@ -36,14 +36,46 @@ repair, backup, disk wipe, RAM test, forensics, OS installers.
 
 ## 💡 Why I built this
 
-I wanted a "boot anything" USB like Medicat.
-Medicat's bundle includes cracked copies of paid software.
-I didn't want that on a drive I use for real work.
+I wanted one USB that could boot anything.
+The idea came from **Medicat**, a popular all-in-one rescue bundle.
 
-So I rebuilt the idea with:
-- **[Ventoy](https://www.ventoy.net)**: copy ISO files to the USB, it boots them. No re-flashing.
-- Free, official ISOs and portable tools only.
-- Scripts that refuse any file whose hash or signature doesn't match.
+### 🚩 The problem with bundles like that
+
+- **Cracked software.** Medicat ships pirated copies of paid tools.
+  Cracked files are a classic way to hide malware.
+- **No way to check it.** It's a big pre-made image.
+  You can't easily see where each file came from, or verify it.
+- **Secure Boot off.** Many rescue bundles tell you to turn off Secure Boot first.
+  That disables the protection against boot-level malware, on the very PC you're trying to fix.
+
+That's not something I want to plug into my own PCs, or into a work machine.
+
+### ✅ So I built my own
+
+- **Open source and free tools only**, each from its official site.
+- **Every file is checked**: SHA256 hash or a valid code signature, or it never touches the USB.
+- **Secure Boot stays ON.** The few tools that aren't signed are clearly labeled.
+- **I know exactly what's on it**, because the scripts and the manifest list every file and its hash.
+- **[Ventoy](https://www.ventoy.net)** boots the ISOs: copy a file on, it shows up in the menu. No re-flashing.
+- **Easy to keep current**: change a version + hash in `tools.json`, rerun the script.
+
+### 🧰 What I use it for
+
+| Job | Tools |
+|---|---|
+| 🛠️ Fix a PC that won't boot, rescue its data | Hiren's, Rescuezilla, TestDisk |
+| 🪟 Reinstall Windows or Linux | Windows 11, Ubuntu, Proxmox installers |
+| 🧪 Test RAM and drives | Memtest86+, CrystalDiskInfo |
+| 🔍 Digital forensics | PALADIN, CAINE, Zimmerman tools |
+| 🐉 Pentest practice, **legally**: my own lab, Hack The Box, TryHackMe | Kali Linux |
+
+It works for home use and, with permission, at work.
+Using it often keeps my skills sharp, and I add tools as I learn.
+
+### 🤝 Why share it
+
+So anyone can build the same thing in an afternoon,
+know what's on their drive, and keep their data safe.
 
 ---
 
