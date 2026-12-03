@@ -110,7 +110,9 @@ Tested on a Dell Latitude 5550:
 | Hiren's BootCD PE | ✅ |
 | Memtest86+ | ✅ |
 | PALADIN | ✅ |
+| CAINE | ✅ |
 | SystemRescue | ❌ not signed: stops at `grub>` |
-| CAINE, Kali, Dr.Web, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
+| Kali Linux Live | ❌ blue **Security Violation** screen |
+| Dr.Web, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
 
 If something fails: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

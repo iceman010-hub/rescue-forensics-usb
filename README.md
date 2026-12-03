@@ -89,7 +89,7 @@ USB (Ventoy, exFAT)
 │   ├── 03-Disk/           ShredOS (wipe)
 │   ├── 04-Diagnostics/    Memtest86+
 │   ├── 06-Antivirus/      Dr.Web LiveDisk
-│   ├── 07-Forensics/      PALADIN, CAINE, Kali Linux Live
+│   ├── 07-Forensics/      PALADIN, CAINE, Kali Linux Live (Secure Boot OFF only)
 │   ├── 08-Install/        Windows 11, Ubuntu, Proxmox VE
 │   └── 09-Live/           SystemRescue (Secure Boot OFF only), Tails
 ├── Portable/              run on a live Windows PC or from Hiren's
@@ -149,7 +149,9 @@ Some I'd add on a bigger stick (not on mine):
 | Hiren's BootCD PE | ✅ |
 | PALADIN | ✅ |
 | SystemRescue | ❌ not Secure Boot signed → needs SB off |
-| CAINE, Kali, Dr.Web LiveDisk | ⬜ not tested yet |
+| CAINE | ✅ |
+| Kali Linux Live | ❌ Security Violation → needs SB off |
+| Dr.Web LiveDisk | ⬜ not tested yet |
 
 ---
 

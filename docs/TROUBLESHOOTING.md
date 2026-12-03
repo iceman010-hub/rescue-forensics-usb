@@ -18,6 +18,15 @@ Every problem I actually hit while building this, and the fix.
   `grub>` is the **boot loader**, not Linux. Linux never started.
 
 ![GRUB command line](images/grub-prompt.png)
+
+### Blue "Security Violation" screen (Kali)
+- **Cause:** Kali's live boot files aren't trusted by Secure Boot.
+  The blue screen is **MokManager**, offering to trust a new key or file.
+- **Fix:** press **Enter** on OK, then pick **Reset** / **Continue boot**.
+  ❌ Don't enroll a key or hash you didn't check yourself.
+- To use Kali on your own PC: turn Secure Boot **off** in BIOS, boot Kali,
+  then turn Secure Boot back **on** when done.
+- 💡 For pentest practice, Kali in a VM is easier and safer anyway.
 *What a `grub>` prompt looks like (old GRUB version, same idea). You're in the boot loader, not Linux. (Screenshot: Krzysztof Burghardt, GPL)*
 
 ### "No bootfile found" in grub2 mode

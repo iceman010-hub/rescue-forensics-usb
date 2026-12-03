@@ -57,6 +57,8 @@ SECURE BOOT NOTE
 ----------------
 SystemRescue is NOT Secure Boot signed. With Secure Boot ON it stops at grub>.
 Use it only on PCs with Secure Boot off. Type 'exit' at grub> to go back.
+Kali Live: same, shows a blue Security Violation screen. Press Enter, Reset.
+Don't enroll keys you didn't check. Turn SB off, use Kali, turn SB back on.
 
 
 START HERE: HIREN'S (1. Windows toolkit)
@@ -70,8 +72,8 @@ What hardware is this?         HWiNFO
 NOTE: Hiren's is Windows. It CAN write to the PC's disks.
 
 
-START HERE: KALI (7. FORENSICS)
--------------------------------
+START HERE: KALI (7. FORENSICS, Secure Boot OFF)
+-------------------------------------------------
 Your own lab, Hack The Box or TryHackMe ONLY.
 1. nmap        what devices and ports are on a network
 2. Wireshark   watch network traffic

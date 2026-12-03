@@ -23,7 +23,7 @@ Legend:
 | 6 | **Dr.Web LiveDisk 9** | Boot and scan a PC for viruses (free). Rebuilt daily: rerun `fetch.py` for fresh databases | 🔁 MD5 file | free.drweb.com |
 | 7 | **PALADIN 9.4 LTS** | Forensic imaging, write-protected | 🖐️ | sumuri.com ($0 checkout) |
 | 7 | **CAINE 14.0** | Forensic Linux, disks read-only by default | 🔒 | caine-live.net (Parrot mirror, same hash) |
-| 7 | **Kali Linux 2026.3 Live** | Pentest + forensic mode | 🔒 | kali.org (torrent) |
+| 7 | **Kali Linux 2026.3 Live** | Pentest + forensic mode. ⚠️ Secure Boot OFF only | 🔒 | kali.org (torrent) |
 | 8 | **Windows 11** | Install or repair Windows | 🖐️ | microsoft.com |
 | 8 | **Ubuntu 26.04 Desktop** | Try or install Linux | 🔒 | ubuntu.com |
 | 8 | **Proxmox VE 9.3** | Homelab hypervisor installer. **Erases target disk** | 🔒 | proxmox.com |

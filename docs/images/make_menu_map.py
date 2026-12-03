@@ -20,7 +20,7 @@ cards=[
 ("02","Backup + clone","Whole-disk images","disk","#06b6d4",["Rescuezilla","Clonezilla"],None),
 ("03","Disk wipe","Secure erase","wipe","#ef4444",["ShredOS (nwipe)"],("DESTROYS DATA","#ef4444")),
 ("04","Hardware tests","RAM + drive health","chip","#f59e0b",["Memtest86+","CrystalDiskInfo (portable)"],None),
-("07","Forensics","Read-only boot","lens","#22c55e",["PALADIN","CAINE","Kali Live · forensic mode"],("READ-ONLY","#22c55e")),
+("07","Forensics","Read-only boot","lens","#22c55e",["PALADIN","CAINE","Kali Live (Secure Boot OFF)"],("READ-ONLY","#22c55e")),
 ("08","Install an OS","Installers","inst","#a78bfa",["Windows 11","Ubuntu Desktop","Proxmox VE"],("ERASES TARGET DISK","#a78bfa")),
 ("09","Live systems","Run without installing","live","#ec4899",["Tails · via Tor","SystemRescue","Dr.Web LiveDisk (folder 6)"],("SYSTEMRESCUE: SECURE BOOT OFF","#f59e0b")),
 ("+","Portable tools","Run on a live Windows PC","case","#94a3b8",["Velociraptor · Magnet tools","Zimmerman tools (24)","Sysinternals · TestDisk"],None),

@@ -36,7 +36,7 @@ IMAGES = {
     "shredos-*.iso": ("ShredOS (WIPE DRIVES)", "DESTROYS DATA. Check the drive serial before wiping."),
     "memtest.iso": ("Memtest86+ (RAM test)", "Let it run at least 1 full pass."),
     "caine*.iso": ("CAINE (forensics, read-only)", "Drives are blocked read-only. Unlock only the evidence target drive."),
-    "kali-linux-*-live-*.iso": ("Kali Linux Live", "Choose 'Live (forensic mode)' so disks are not mounted."),
+    "kali-linux-*-live-*.iso": ("Kali Linux Live (needs Secure Boot OFF)", "Not Secure Boot signed: Security Violation if SB is on. Choose 'Live (forensic mode)'."),
     "*paladin*.iso": ("PALADIN (forensic imaging)", "Write-protected imaging."),
     "Win*11*.iso": ("Windows 11 installer", "Shift+F10 in setup = command prompt for repairs."),
     "ubuntu-*-desktop-*.iso": ("Ubuntu Desktop (try or install)", ""),
