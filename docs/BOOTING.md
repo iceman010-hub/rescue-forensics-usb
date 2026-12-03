@@ -1,0 +1,89 @@
+# 🔌 Booting (no BIOS changes)
+
+You never need to change the boot order in the BIOS.
+Use a **one-time** boot menu instead.
+
+---
+
+## Way 1: from Windows (easiest)
+
+1. Plug in the USB.
+2. Hold **Shift** and click **Restart**.
+   (or run `shutdown /r /o /t 0`)
+3. **Use a device** → pick the USB (often "UEFI: <USB brand>").
+
+📷 *Photo wanted: `docs/images/use-a-device.jpg`*
+
+## Way 2: at power-on
+
+Turn the PC on and tap the boot-menu key right away:
+
+| Brand | Key |
+|---|---|
+| Dell / Lenovo | **F12** |
+| HP | **F9** (or Esc → F9) |
+| ASUS | **F8** or **Esc** |
+| MSI | **F11** |
+| Acer | **F12** |
+
+📷 *Photo wanted: `docs/images/f12-menu.jpg`*
+
+> 💡 Tap the key every half second from the moment you press power.
+> Holding it down doesn't always work.
+
+---
+
+## 🔐 First boot on a new PC: the blue screen (MokManager)
+
+With Secure Boot on, the **first** time Ventoy boots on a PC you see a blue
+"Perform MOK management" screen. This happens **once per PC**.
+
+1. Press any key → **Enroll key from disk**
+2. Pick **VTOYEFI**
+3. Pick **ENROLL_THIS_KEY_IN_MOKMANAGER.cer**
+4. **Continue** → **Yes** → **Reboot**
+5. Boot the USB again. The Ventoy menu shows up now.
+
+📷 *Photo wanted: `docs/images/mokmanager.jpg`*
+
+> ⚠️ The key **stays in that PC's firmware** and tells it to trust Ventoy.
+> Do this on **your own** PCs. On work or client PCs, ask first.
+> Some new PCs won't show this screen. There, Secure Boot must be turned off.
+
+---
+
+## 🧭 The Ventoy menu
+
+```mermaid
+flowchart TD
+    M[Ventoy menu<br/>numbered folders] --> F[Open a folder]
+    F --> I[Pick an ISO<br/>tip shows at the bottom]
+    I --> S{Second menu}
+    S --> N[Boot in normal mode ✅ use this]
+    S --> G[Boot in grub2 mode<br/>only if normal fails]
+    S --> D[Boot in memdisk mode<br/>small ISOs only]
+    S --> C[File checksum<br/>check the ISO isn't corrupt]
+```
+
+📷 *Photo wanted: `docs/images/ventoy-menu.jpg`*
+
+- **Normal mode** is right 99% of the time.
+- **File checksum** → SHA256 → compare with `ventoy\fetched.json`.
+  Good test if an ISO acts weird.
+- **Esc** goes back. In the main menu, **F1** shows help.
+
+---
+
+## ✅ What boots with Secure Boot ON
+
+Tested on a Dell Latitude 5550:
+
+| ISO | Secure Boot ON |
+|---|---|
+| Hiren's BootCD PE | ✅ |
+| Memtest86+ | ✅ |
+| PALADIN | ✅ |
+| SystemRescue | ❌ not signed: stops at `grub>` |
+| CAINE, Kali, Rescuezilla, Clonezilla, ShredOS, Ubuntu, Proxmox, Tails, Windows | ⬜ not tested yet |
+
+If something fails: [TROUBLESHOOTING.md](TROUBLESHOOTING.md).

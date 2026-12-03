@@ -1,0 +1,445 @@
+{
+  "_note": "Pinned URL + SHA256 from each project's official source (checked 2026-12-02). fetch.py refuses any file whose hash does not match.",
+  "ventoy": {
+    "version": "1.1.18",
+    "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.18/ventoy-1.1.18-windows.zip",
+    "sha256": "082c478e8c432e1ac653899fcf50e3a4077a2851bc6112b5ddd30545962164a9",
+    "hash_source": "release sha256.txt"
+  },
+  "items": [
+    {
+      "name": "Hiren's BootCD PE",
+      "folder": "ISO/01-WinPE",
+      "url": "https://www.hirensbootcd.org/files/HBCD_PE_x64.iso",
+      "sha256": "8c4c670c9c84d6c4b5a9c32e0aa5a55d8c23de851d259207d54679ea774c2498",
+      "hash_source": "hirensbootcd.org/download"
+    },
+    {
+      "name": "Rescuezilla 2.6.2",
+      "folder": "ISO/02-Backup",
+      "url": "https://github.com/rescuezilla/rescuezilla/releases/download/2.6.2/rescuezilla-2.6.2-64bit.resolute.iso",
+      "sha256": "20dfdad31d3da56b8dd3978159721f19071916f65e123003a850fdecec85ae3f",
+      "hash_source": "GitHub release asset digest"
+    },
+    {
+      "name": "Clonezilla Live 3.3.5-3",
+      "folder": "ISO/02-Backup",
+      "url": "https://free.nchc.org.tw/clonezilla-live/stable/clonezilla-live-3.3.5-3-amd64.iso",
+      "sha256": "92724d46b5b53b921665fdccaa2fdf5275c7b4f98cb4543331c3c851cbbb1885",
+      "hash_source": "NCHC official mirror CHECKSUMS.TXT"
+    },
+    {
+      "name": "ShredOS 0.43.1",
+      "folder": "ISO/03-Disk",
+      "url": "https://github.com/PartialVolume/shredos.x86_64/releases/download/v2025.11_32_x86-64_0.43.1/shredos-2025.11_32_x86-64_v0.43.1_20261010.iso",
+      "sha256": "d0ffb8d7b346289db93094dbf1d2a64692b7f7cb179cc1ca76b74fdffbac1414",
+      "hash_source": "GitHub release asset digest"
+    },
+    {
+      "name": "Memtest86+ 9.00",
+      "folder": "ISO/04-Diagnostics",
+      "url": "https://www.memtest.org/download/v9.00/mt86plus_9.00_x86_64.iso.zip",
+      "sha256": "55d378c0d7d2e1a99edb6a1ff4bd5c78c179801b1f7cfe5893786c397bc19702",
+      "hash_source": "memtest.org sha256sum.txt",
+      "extract": "zip:*.iso"
+    },
+    {
+      "name": "CAINE 14.0",
+      "folder": "ISO/07-Forensics",
+      "url": "https://download.parrot.sh/parrot/iso/caine/caine14.0.iso",
+      "sha256": "2702226cf9ee131ee54e9649d6d90008f3fe851ba35939f43ae8cb614a00d564",
+      "hash_source": "caine-live.net caine14.0.iso.sha256.txt (file from the Parrot mirror linked on caine-live.net; official server ~0.1 MB/s)",
+      "note": "read-only by default"
+    },
+    {
+      "name": "Kali Linux 2026.3 Live",
+      "folder": "ISO/07-Forensics",
+      "url": "https://cdimage.kali.org/current/kali-linux-2026.3-live-amd64.iso.torrent",
+      "sha256": "93a40ef53936719119824c3f0f0742ab50a045e2e082b95e382cf9f2f1f8acbb",
+      "hash_source": "cdimage.kali.org SHA256SUMS",
+      "note": "pick Forensic mode at boot",
+      "manual": "torrent only: open the .torrent in a torrent client, save the ISO to Downloads",
+      "file": "kali-linux-2026.3-live-amd64.iso"
+    },
+    {
+      "name": "Ubuntu 26.04.1 Desktop",
+      "folder": "ISO/08-Install",
+      "url": "https://releases.ubuntu.com/26.04/ubuntu-26.04.1-desktop-amd64.iso",
+      "sha256": "601e30fbf5d97759367c632e2c33630665039b7e2158fd068403da3ccf1bda1f",
+      "hash_source": "releases.ubuntu.com SHA256SUMS"
+    },
+    {
+      "name": "Proxmox VE 9.3-1",
+      "folder": "ISO/08-Install",
+      "url": "https://enterprise.proxmox.com/iso/proxmox-ve_9.3-1.iso",
+      "sha256": "cc4fc97b9ac3a5712ad5b665195753571923a18e11f5c2ebb113fdc29a50bd36",
+      "hash_source": "enterprise.proxmox.com SHA256SUMS"
+    },
+    {
+      "name": "SystemRescue 13.03",
+      "folder": "ISO/09-Live",
+      "url": "https://fastly-cdn.system-rescue.org/releases/13.03/systemrescue-13.03-amd64.iso",
+      "sha256": "b71b98ba6b92145524cb1a72206b9888a59861ad6fb05d127faf618ca0136891",
+      "hash_source": "system-rescue.org .sha256",
+      "note": "includes GParted, TestDisk, chntpw"
+    },
+    {
+      "name": "Tails 7.18",
+      "folder": "ISO/09-Live",
+      "url": "https://download.tails.net/tails/stable/tails-amd64-7.18/tails-amd64-7.18.iso",
+      "sha256": "b356e8c630a01e14b58b018cda46c01f5c8e55cb8786830090826be94ee6ae96",
+      "hash_source": "tails.net latest.json"
+    },
+    {
+      "name": "Velociraptor 0.77.4 (Windows)",
+      "folder": "Portable/Forensics",
+      "url": "https://github.com/Velocidex/velociraptor/releases/download/v0.77.4/velociraptor-v0.77.4-windows-amd64.exe.gz",
+      "sha256": "e90820fc0a129bb76e9990560d8620d4a3b7759a902e473c9887e8bcbe128512",
+      "hash_source": "GitHub release asset digest",
+      "extract": "gz"
+    },
+    {
+      "name": "Sysinternals Suite",
+      "folder": "Portable/Sysadmin",
+      "url": "https://download.sysinternals.com/files/SysinternalsSuite.zip",
+      "sha256": null,
+      "signer": "Microsoft",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "TestDisk + PhotoRec 7.2 (Windows)",
+      "folder": "Portable/Recovery",
+      "url": "https://www.cgsecurity.org/testdisk-7.2.win64.zip",
+      "sha256": "e97e203ce77b6b1a3a37d01beccf069dc6c4632b579ffbb82ae739cdda229f38",
+      "hash_source": "cgsecurity.org testdisk_sha256.txt",
+      "extract": "zipdir"
+    },
+    {
+      "name": "CrystalDiskInfo 9.9.5",
+      "folder": "Portable/Diagnostics",
+      "url": "https://downloads.sourceforge.net/project/crystaldiskinfo/9.9.5/CrystalDiskInfo9_9_5.zip",
+      "sha256": null,
+      "signer": "CrystalMark Inc",
+      "sign_glob": "DiskInfo*.exe",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ AmcacheParser",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/AmcacheParser.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ AppCompatCacheParser",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/AppCompatCacheParser.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ EZViewer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/EZViewer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ EvtxECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/EvtxECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ JLECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/JLECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ JumpListExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/JumpListExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ LECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/LECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ MFTECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/MFTECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ MFTExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/MFTExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ PECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/PECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ RBCmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/RBCmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ RECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/RECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ RecentFileCacheParser",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/RecentFileCacheParser.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ RegistryExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/RegistryExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ SBECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/SBECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ SDBExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/SDBExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ SQLECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/SQLECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ ShellBagsExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/ShellBagsExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ SrumECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/SrumECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ SumECmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/SumECmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ TimeApp",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/TimeApp.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ TimelineExplorer",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/TimelineExplorer.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ VSCMount",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/VSCMount.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    },
+    {
+      "name": "EZ WxTCmd",
+      "folder": "Portable/Forensics/Zimmerman",
+      "url": "https://download.ericzimmermanstools.com/net/WxTCmd.zip",
+      "sha256": null,
+      "signer": "ZimTech LLC",
+      "hash_source": "none published; Authenticode check",
+      "extract": "zipdir"
+    }
+  ],
+  "manual": [
+    {
+      "name": "Windows 11 ISO",
+      "folder": "ISO/08-Install",
+      "source": "https://www.microsoft.com/software-download/windows11",
+      "why": "download link expires"
+    },
+    {
+      "name": "FTK Imager",
+      "folder": "Portable/Forensics",
+      "source": "https://www.exterro.com/digital-forensics-software/ftk-imager",
+      "why": "sign-up form"
+    },
+    {
+      "name": "Magnet free tools (Acquire, RAM Capture, EDD)",
+      "folder": "Portable/Forensics",
+      "source": "https://www.magnetforensics.com/free-tools/",
+      "why": "sign-up form"
+    },
+    {
+      "name": "PALADIN (free)",
+      "folder": "ISO/07-Forensics",
+      "source": "https://sumuri.com/paladin/",
+      "why": "store checkout at $0"
+    }
+  ],
+  "todo_portable": [
+    {
+      "name": "Belkasoft RAM Capturer",
+      "source": "https://belkasoft.com/ram"
+    },
+    {
+      "name": "Arsenal Image Mounter",
+      "source": "https://arsenalrecon.com"
+    },
+    {
+      "name": "DMDE Free",
+      "source": "https://dmde.com"
+    },
+    {
+      "name": "HWiNFO portable",
+      "source": "https://www.hwinfo.com"
+    },
+    {
+      "name": "Victoria",
+      "source": "https://hdd.by/victoria/"
+    }
+  ],
+  "dropped": [
+    {
+      "name": "GParted Live",
+      "why": "SourceForge blocks scripts; GParted is inside SystemRescue"
+    },
+    {
+      "name": "Boot-Repair-Disk",
+      "why": "old; SystemRescue + Windows ISO repair cover it"
+    },
+    {
+      "name": "Super GRUB2 Disk",
+      "why": "SourceForge blocks scripts; add by hand later if needed"
+    },
+    {
+      "name": "MemTest86 Free",
+      "why": "ships as .img only; Memtest86+ covers RAM tests"
+    },
+    {
+      "name": "ESET SysRescue Live",
+      "why": "official download returns 404 (discontinued?)"
+    },
+    {
+      "name": "Tsurugi Linux",
+      "why": "download page not scriptable; overlaps CAINE + Kali"
+    },
+    {
+      "name": "HWiNFO portable",
+      "why": "site blocks scripted downloads (Cloudflare); HWiNFO is inside Hiren's"
+    }
+  ],
+  "analysis_side": [
+    {
+      "name": "Autopsy",
+      "source": "https://www.autopsy.com"
+    },
+    {
+      "name": "Volatility 3",
+      "source": "https://github.com/volatilityfoundation/volatility3"
+    },
+    {
+      "name": "iLEAPP",
+      "source": "https://github.com/abrignoni/iLEAPP"
+    },
+    {
+      "name": "ALEAPP",
+      "source": "https://github.com/abrignoni/ALEAPP"
+    },
+    {
+      "name": "Cyber Triage Lite",
+      "source": "https://www.cybertriage.com"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" rx="14" fill="#0f172a"/>
+  <text x="450" y="42" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">Rescue + Forensics USB: boot menu</text>
+  <text x="450" y="68" text-anchor="middle" fill="#94a3b8" font-size="14">Ventoy 1.1.18 · Secure Boot ON · every file hash- or signature-checked</text>
+
+  <g font-size="15">
+    <!-- column 1 -->
+    <rect x="30" y="95" width="270" height="74" rx="10" fill="#1e3a8a"/>
+    <text x="45" y="122" fill="#fff" font-weight="700">1. Windows toolkit (PE)</text>
+    <text x="45" y="148" fill="#cbd5e1" font-size="13">Hiren's BootCD PE</text>
+
+    <rect x="30" y="181" width="270" height="74" rx="10" fill="#1e3a8a"/>
+    <text x="45" y="208" fill="#fff" font-weight="700">2. Backup + clone</text>
+    <text x="45" y="234" fill="#cbd5e1" font-size="13">Rescuezilla · Clonezilla</text>
+
+    <rect x="30" y="267" width="270" height="74" rx="10" fill="#7f1d1d"/>
+    <text x="45" y="294" fill="#fff" font-weight="700">3. Disk wipe</text>
+    <text x="45" y="320" fill="#fecaca" font-size="13">ShredOS  ⚠ destroys data</text>
+
+    <rect x="30" y="353" width="270" height="74" rx="10" fill="#1e3a8a"/>
+    <text x="45" y="380" fill="#fff" font-weight="700">4. Hardware tests</text>
+    <text x="45" y="406" fill="#cbd5e1" font-size="13">Memtest86+</text>
+
+    <!-- column 2 -->
+    <rect x="315" y="95" width="270" height="160" rx="10" fill="#14532d"/>
+    <text x="330" y="122" fill="#fff" font-weight="700">7. FORENSICS (read-only)</text>
+    <text x="330" y="152" fill="#bbf7d0" font-size="13">PALADIN · forensic imaging</text>
+    <text x="330" y="178" fill="#bbf7d0" font-size="13">CAINE · disks read-only</text>
+    <text x="330" y="204" fill="#bbf7d0" font-size="13">Kali Live · pick forensic mode</text>
+    <text x="330" y="236" fill="#86efac" font-size="12">Never use Hiren's / Windows on evidence</text>
+
+    <rect x="315" y="267" width="270" height="160" rx="10" fill="#334155"/>
+    <text x="330" y="294" fill="#fff" font-weight="700">8. Install an OS</text>
+    <text x="330" y="324" fill="#cbd5e1" font-size="13">Windows 11</text>
+    <text x="330" y="350" fill="#cbd5e1" font-size="13">Ubuntu Desktop</text>
+    <text x="330" y="376" fill="#cbd5e1" font-size="13">Proxmox VE  ⚠ erases target</text>
+
+    <!-- column 3 -->
+    <rect x="600" y="95" width="270" height="160" rx="10" fill="#4c1d95"/>
+    <text x="615" y="122" fill="#fff" font-weight="700">9. Live systems</text>
+    <text x="615" y="152" fill="#ddd6fe" font-size="13">SystemRescue</text>
+    <text x="615" y="172" fill="#fca5a5" font-size="12">  needs Secure Boot OFF</text>
+    <text x="615" y="200" fill="#ddd6fe" font-size="13">Tails · private, via Tor</text>
+
+    <rect x="600" y="267" width="270" height="160" rx="10" fill="#1f2937" stroke="#475569"/>
+    <text x="615" y="294" fill="#fff" font-weight="700">Portable\ (run on Windows)</text>
+    <text x="615" y="322" fill="#cbd5e1" font-size="13">Velociraptor · Magnet tools</text>
+    <text x="615" y="346" fill="#cbd5e1" font-size="13">Zimmerman tools (24)</text>
+    <text x="615" y="370" fill="#cbd5e1" font-size="13">Sysinternals · TestDisk</text>
+    <text x="615" y="394" fill="#cbd5e1" font-size="13">CrystalDiskInfo · FTK Imager</text>
+  </g>
+  <text x="450" y="455" text-anchor="middle" fill="#64748b" font-size="12">Diagram, not a screenshot · all tools free · no cracked software</text>
+</svg>

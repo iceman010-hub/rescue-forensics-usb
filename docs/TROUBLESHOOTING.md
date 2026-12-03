@@ -1,0 +1,98 @@
+# 🚑 Troubleshooting
+
+Every problem I actually hit while building this, and the fix.
+
+---
+
+## 🔌 Booting
+
+### F12 menu doesn't list the USB
+- **Cause:** the USB had come loose. Windows didn't see it either.
+- **Fix:** reseat it (or try another port), check it shows in File Explorer, reboot, tap F12.
+
+### `grub>` prompt instead of the tool (SystemRescue)
+- **Cause:** SystemRescue isn't **Secure Boot signed**. With Secure Boot on, its boot stops.
+- **Fix:** type `exit` + Enter to go back to the Ventoy menu.
+  Use Rescuezilla / CAINE / Hiren's instead, or turn Secure Boot off on that PC.
+- ❌ Typing Linux commands there (`startx`…) won't work:
+  `grub>` is the **boot loader**, not Linux. Linux never started.
+
+📷 *Photo wanted: `docs/images/grub-prompt.jpg`*
+
+### "No bootfile found" in grub2 mode
+- **Cause:** same as above. grub2 mode doesn't get around Secure Boot.
+- **Fix:** use **normal mode**. If normal mode also fails, it's Secure Boot.
+- **Rule out a broken file:** Ventoy menu → the ISO → **File checksum** → SHA256 →
+  compare with `ventoy\fetched.json`. Mine matched.
+
+### Picked an ISO, got a second menu (normal / grub2 / memdisk / checksum)
+- That's Ventoy's normal second menu. Pick **Boot in normal mode**.
+
+### Blue "MOK management" screen
+- Normal on the first boot on each PC. See [BOOTING.md](BOOTING.md#-first-boot-on-a-new-pc-the-blue-screen-mokmanager).
+
+### Tool exits and the PC boots Windows instead of the USB
+- After leaving Memtest86+ the PC rebooted into Windows.
+- **Fix:** reboot and tap the boot key again. Each boot from USB needs the one-time menu.
+
+---
+
+## ⬇️ Downloads (`fetch.py`)
+
+### `SSL: CERTIFICATE_VERIFY_FAILED ... Missing Subject Key Identifier`
+- **Cause:** Python 3.13+ is strict about some mirror certificates (Clonezilla's).
+- **Fix (already in `fetch.py`):** turn off only the extra strict check.
+  The certificate chain and hostname are still checked, and the file's SHA256 is pinned anyway.
+
+### Kali Live ISO returns 404
+- **Cause:** Kali publishes the **live** ISO by torrent only.
+- **Fix:** `aria2c --seed-time=0 "<.torrent URL>"` into Downloads, then `py fetch.py --only kali`.
+- `aria2c` not found right after `winget install`? Open a new terminal.
+
+### Download crawls (0.1 MB/s)
+- **Cause:** CAINE's own server is slow.
+- **Fix:** use an official mirror. The SHA256 is the same, so the file is provably the same.
+
+### SourceForge / Cloudflare sites block the script
+- GParted, Super GRUB2, HWiNFO returned challenge pages.
+- **Fix:** download by hand, or skip. `downloads.sourceforge.net/project/...` links worked for CrystalDiskInfo.
+
+### `HASH MISMATCH`
+- File renamed `.BAD`, **never copied**.
+- **Fix:** delete the `.BAD` file and run again. Still wrong? Check that the hash in `tools.json`
+  is for this exact version. If it is, **don't use the file**.
+
+### "still downloading; run again when it finishes"
+- A `.aria2` / `.part` / `.crdownload` file is next to the ISO. Wait for it to finish.
+
+---
+
+## 💾 Copying
+
+### C: drive almost full
+- **Fix:** `add_local.py --member` streams one file out of a zip **straight to the USB**.
+  A 15 GB PALADIN ISO needed zero space on C:.
+- After the build, delete `downloads\cache` and the files left in Downloads.
+
+### Laptop went to sleep during a copy
+- **Fix:** delete the leftover `*.copying` file on the USB and run the command again.
+  Scripts copy to `.copying` first, so a half-copied file never looks finished.
+- 💡 Set sleep to "Never" while plugged in during the build.
+
+### `menu.py` says `no name for /ISO/...`
+- The ISO's file name doesn't match any pattern (Windows ISO names change a lot).
+- **Fix:** add a pattern to `IMAGES` in `menu.py`, e.g. `"Win*11*.iso"`, and run it again.
+
+### Two scripts at once
+- Both write `ventoy/fetched.json`. The scripts re-read and merge before saving,
+  so entries aren't lost. Still: one at a time is simpler.
+
+---
+
+## 🧠 Not a problem, just surprising
+
+- **No Wi-Fi needed** to use the USB. Every tool is on the stick.
+  Wi-Fi only matters for updates or for network tools.
+- **Hiren's has hundreds of tools.** Start with the short list in `usb-README.txt`.
+- **The USB can still be written** from any OS that mounts it. It's not write-protected.
+  Forensic OSes protect the **PC's** disks, not this USB.

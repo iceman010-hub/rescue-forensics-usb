@@ -1,0 +1,95 @@
+# 🧾 Tools
+
+💲 **Everything here is $0.** A few need a free sign-up.
+Versions are what I used (December 2026). `tools.json` has the exact URLs and hashes.
+
+Legend:
+- 🔒 **SHA256**: the official site publishes a hash; the script checks it.
+- ✍️ **Signature**: no hash published; every `.exe` must be validly signed by the vendor.
+- 🖐️ **Manual**: you download it, the script records its hash.
+
+---
+
+## 💿 Bootable ISOs (in the Ventoy menu)
+
+| Menu | Tool | What it's for | Check | Source |
+|---|---|---|---|---|
+| 1 | **Hiren's BootCD PE** | Windows desktop with repair tools: passwords, partitions, recovery, HWiNFO | 🔒 | hirensbootcd.org |
+| 2 | **Rescuezilla 2.6.2** | Point-and-click backup / clone / restore of whole disks | 🔒 | github.com/rescuezilla |
+| 2 | **Clonezilla 3.3.5** | Same job, text menus, faster, more formats | 🔒 | clonezilla.org (NCHC mirror) |
+| 3 | **ShredOS 0.43** | Wipe drives (nwipe). **Destroys data** | 🔒 | github.com/PartialVolume |
+| 4 | **Memtest86+ 9.00** | RAM test | 🔒 | memtest.org |
+| 7 | **PALADIN 9.4 LTS** | Forensic imaging, write-protected | 🖐️ | sumuri.com ($0 checkout) |
+| 7 | **CAINE 14.0** | Forensic Linux, disks read-only by default | 🔒 | caine-live.net (Parrot mirror, same hash) |
+| 7 | **Kali Linux 2026.3 Live** | Pentest + forensic mode | 🔒 | kali.org (torrent) |
+| 8 | **Windows 11** | Install or repair Windows | 🖐️ | microsoft.com |
+| 8 | **Ubuntu 26.04 Desktop** | Try or install Linux | 🔒 | ubuntu.com |
+| 8 | **Proxmox VE 9.3** | Homelab hypervisor installer. **Erases target disk** | 🔒 | proxmox.com |
+| 9 | **SystemRescue 13.03** | Linux repair: GParted, TestDisk, chntpw. ⚠️ Secure Boot OFF only | 🔒 | system-rescue.org |
+| 9 | **Tails 7.18** | Private live OS (Tor) | 🔒 | tails.net |
+
+---
+
+## 🧳 Portable Windows tools (`Portable\`)
+
+Run these on a **running** Windows PC, or from inside Hiren's.
+
+| Folder | Tool | What it's for | Check |
+|---|---|---|---|
+| Forensics | **Velociraptor 0.77** | Live triage + artifact collection | 🔒 |
+| Forensics | **Magnet RAM Capture** | Dump RAM before shutdown | 🖐️ ✍️ |
+| Forensics | **Magnet EDD** | Detect encrypted disks (BitLocker, VeraCrypt) | 🖐️ ✍️ |
+| Forensics | **Magnet Response** | Quick live-response collection | 🖐️ ✍️ |
+| Forensics/Zimmerman | **Eric Zimmerman tools (24)** | Parse Windows artifacts: MFT, registry, event logs, prefetch, shellbags, Amcache… | ✍️ ZimTech LLC |
+| Forensics/Installers-workstation-only | **FTK Imager 8.3** | Disk + RAM imaging. Installer: install on **your** PC, not on evidence | 🖐️ ✍️ |
+| Sysadmin | **Sysinternals Suite** | Process Explorer, Autoruns, TCPView, Procmon… (151 tools) | ✍️ Microsoft |
+| Recovery | **TestDisk + PhotoRec 7.2** | Fix partitions, recover deleted files | 🔒 |
+| Diagnostics | **CrystalDiskInfo 9.9** | Drive health (SMART): Good / Caution / Bad | ✍️ CrystalMark |
+
+### Zimmerman tools I picked
+
+AmcacheParser · AppCompatCacheParser · EZViewer · EvtxECmd · JLECmd ·
+JumpListExplorer · LECmd · MFTECmd · MFTExplorer · PECmd · RBCmd · RECmd ·
+RecentFileCacheParser · RegistryExplorer · SBECmd · SDBExplorer · SQLECmd ·
+ShellBagsExplorer · SrumECmd · SumECmd · TimeApp · TimelineExplorer · VSCMount · WxTCmd
+
+> ⚠️ They need the **.NET runtime** on the PC that runs them.
+
+---
+
+## 🚫 Left out, and why
+
+| Tool | Why |
+|---|---|
+| Medicat bundle | Contains cracked paid software |
+| GParted Live | SourceForge blocks scripts; GParted is inside SystemRescue + Hiren's |
+| Boot-Repair-Disk | Old; SystemRescue + Windows installer cover it |
+| Super GRUB2 Disk | SourceForge blocks scripts |
+| MemTest86 (Free) | Ships as `.img`; Memtest86+ does the job |
+| ESET SysRescue | Official download returns 404 |
+| Tsurugi Linux | Not scriptable; overlaps CAINE + Kali |
+| HWiNFO portable | Site blocks scripts; it's inside Hiren's |
+| Parrot OS | Too big for what it adds over Kali |
+
+## 🔜 Maybe later
+
+Belkasoft RAM Capturer · Arsenal Image Mounter · DMDE Free · Victoria
+
+---
+
+## 🖥️ Analysis side (on your PC, not the USB)
+
+Imaging is done on the USB. **Analysis** happens on a workstation or VM:
+
+| Tool | For |
+|---|---|
+| Autopsy | Full disk image analysis (free) |
+| Volatility 3 | RAM dump analysis |
+| iLEAPP / ALEAPP | iPhone / Android extractions |
+| Cyber Triage Lite | Fast triage of a Windows image |
+
+## 💰 Paid suites
+
+AXIOM, FTK, Belkasoft X, Cellebrite: thousands of dollars per year.
+Student / academic licenses are usually sold to **schools**, not to individual students.
+Ask your school's cyber department about lab access.

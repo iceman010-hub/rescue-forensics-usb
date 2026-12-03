@@ -1,0 +1,9 @@
+downloads/
+__pycache__/
+*.pyc
+*.BAD
+*.copying
+*.iso
+*.zip
+*.exe
+.claude-handoff/
