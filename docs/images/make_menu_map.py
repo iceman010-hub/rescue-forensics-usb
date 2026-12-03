@@ -1,67 +1,110 @@
 """Draws docs/images/menu-map.svg.
 
+Flat, monotone style: one dark background, no gradients, glows or shadows.
+Color is used only as a thin accent per tile, so you can find each folder fast.
+
 Edit the cards list, then run:  py docs/images/make_menu_map.py docs/images/menu-map.svg
 """
 import sys
-W,H=1200,715
-F='font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"'
-ICON={
-"win":'<rect x="-11" y="-11" width="10" height="10" rx="1.5"/><rect x="1" y="-11" width="10" height="10" rx="1.5"/><rect x="-11" y="1" width="10" height="10" rx="1.5"/><rect x="1" y="1" width="10" height="10" rx="1.5"/>',
-"disk":'<ellipse cx="0" cy="-7" rx="11" ry="4.5"/><path d="M-11 -7v13c0 2.5 5 4.5 11 4.5s11-2 11-4.5v-13" fill="none" stroke-width="2.2"/><path d="M-11 0c0 2.5 5 4.5 11 4.5s11-2 11-4.5" fill="none" stroke-width="2.2"/>',
-"wipe":'<rect x="-9" y="-6" width="18" height="17" rx="2.5" fill="none" stroke-width="2.2"/><path d="M-12 -9h24M-4 -12h8M-3 -1v8M3 -1v8" stroke-width="2.2" fill="none"/>',
-"chip":'<rect x="-8" y="-8" width="16" height="16" rx="2.5" fill="none" stroke-width="2.2"/><rect x="-3.5" y="-3.5" width="7" height="7" rx="1"/><path d="M-4 -12v4M0 -12v4M4 -12v4M-4 8v4M0 8v4M4 8v4M-12 -4h4M-12 0h4M-12 4h4M8 -4h4M8 0h4M8 4h4" stroke-width="1.8" fill="none"/>',
-"lens":'<circle cx="-3" cy="-3" r="8" fill="none" stroke-width="2.6"/><path d="M3 3l8 8" stroke-width="3.2" stroke-linecap="round" fill="none"/>',
-"inst":'<path d="M0 -12v14M-6 -4l6 6 6-6" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M-11 4v6h22v-6" stroke-width="2.4" fill="none" stroke-linejoin="round"/>',
-"live":'<circle r="11" fill="none" stroke-width="2.2"/><path d="M-3.5 -6v12l9.5-6z"/>',
-"case":'<rect x="-12" y="-6" width="24" height="16" rx="2.5" fill="none" stroke-width="2.2"/><path d="M-4 -6v-4h8v4M-12 1h24" stroke-width="2.2" fill="none"/>',
+
+W, H = 1200, 690
+FONT = 'font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"'
+
+BG = "#0e1014"      # page
+CARD = "#15181e"    # tile
+LINE = "#252a33"    # borders + dividers
+TEXT = "#e6e8eb"    # main text
+MUTED = "#8b93a1"   # secondary text
+FAINT = "#5c6370"   # numbers, bullets
+WARN = "#d4a24c"    # caution tags
+DANGER = "#d0605a"  # data-loss tags
+
+# Simple line icons, drawn in a 24x24 box centered on 0,0 (stroke only).
+ICON = {
+    "win": '<path d="M-9 -9h8v8h-8zM1 -9h8v8h-8zM-9 1h8v8h-8zM1 1h8v8h-8z"/>',
+    "disk": '<ellipse cx="0" cy="-6" rx="9" ry="3.5"/><path d="M-9 -6v12c0 2 4 3.5 9 3.5s9-1.5 9-3.5v-12M-9 0c0 2 4 3.5 9 3.5s9-1.5 9-3.5"/>',
+    "wipe": '<path d="M-10 -7h20M-3 -10h6M-7 -7l1.5 17h11l1.5-17M-2 -2v8M2 -2v8"/>',
+    "chip": '<path d="M-7 -7h14v14h-14zM-3 -3h6v6h-6zM-3 -10v3M3 -10v3M-3 7v3M3 7v3M-10 -3h3M-10 3h3M7 -3h3M7 3h3"/>',
+    "lens": '<circle cx="-2" cy="-2" r="7"/><path d="M3 3l7 7"/>',
+    "inst": '<path d="M0 -10v12M-5 -3l5 5 5-5M-9 4v5h18v-5"/>',
+    "live": '<circle r="9.5"/><path d="M-3 -5v10l8-5z"/>',
+    "case": '<path d="M-10 -5h20v14h-20zM-4 -5v-4h8v4M-10 1h20"/>',
 }
-cards=[
-("01","Windows toolkit","WinPE desktop","win","#3b82f6",["Hiren's BootCD PE","Passwords · partitions · recovery"],("CAN WRITE TO DISKS","#f59e0b")),
-("02","Backup + clone","Whole-disk images","disk","#06b6d4",["Rescuezilla","Clonezilla"],None),
-("03","Disk wipe","Secure erase","wipe","#ef4444",["ShredOS (nwipe)"],("DESTROYS DATA","#ef4444")),
-("04","Hardware tests","RAM + drive health","chip","#f59e0b",["Memtest86+","CrystalDiskInfo (portable)"],None),
-("07","Forensics","Read-only boot","lens","#22c55e",["PALADIN","CAINE","Kali Live (Secure Boot OFF)"],("READ-ONLY","#22c55e")),
-("08","Install an OS","Installers","inst","#a78bfa",["Windows 11","Ubuntu Desktop","Proxmox VE"],("ERASES TARGET DISK","#a78bfa")),
-("09","Live systems","Run without installing","live","#ec4899",["Tails · via Tor","SystemRescue","Dr.Web LiveDisk (PCs to 2017)"],("SYSTEMRESCUE: SECURE BOOT OFF","#f59e0b")),
-("+","Portable tools","Run on a live Windows PC","case","#94a3b8",["Velociraptor · Magnet tools","Zimmerman tools (24)","Sysinternals · TestDisk"],None),
+
+# (number, title, subtitle, icon, accent, items, tag)  tag = (text, color) or None
+cards = [
+    ("01", "Windows toolkit", "WinPE desktop", "win", "#5b8def",
+     ["Hiren's BootCD PE", "Passwords · partitions · recovery"], ("Can write to disks", WARN)),
+    ("02", "Backup + clone", "Whole-disk images", "disk", "#4fa9b8",
+     ["Rescuezilla", "Clonezilla"], None),
+    ("03", "Disk wipe", "Secure erase", "wipe", "#c9625c",
+     ["ShredOS (nwipe)"], ("Destroys data", DANGER)),
+    ("04", "Hardware tests", "RAM + drive health", "chip", "#c99a4c",
+     ["Memtest86+", "CrystalDiskInfo (portable)"], None),
+    ("07", "Forensics", "Read-only boot", "lens", "#5fae7e",
+     ["PALADIN", "CAINE", "Kali Live (Secure Boot OFF)"], ("Read-only", MUTED)),
+    ("08", "Install an OS", "Installers", "inst", "#8d84d0",
+     ["Windows 11", "Ubuntu Desktop", "Proxmox VE"], ("Erases target disk", DANGER)),
+    ("09", "Live systems", "Run without installing", "live", "#bf7294",
+     ["Tails · via Tor", "SystemRescue", "Dr.Web LiveDisk (PCs to 2017)"], ("SystemRescue: Secure Boot OFF", WARN)),
+    ("+", "Portable tools", "Run on a live Windows PC", "case", "#8b93a1",
+     ["Velociraptor · Magnet tools", "Zimmerman tools (24)", "Sysinternals · TestDisk"], None),
 ]
-o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {F}>',
-'''<defs>
-<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#111a2e"/></linearGradient>
-<radialGradient id="glow" cx="0.5" cy="0" r="0.7"><stop offset="0" stop-color="#3b82f6" stop-opacity="0.28"/><stop offset="1" stop-color="#3b82f6" stop-opacity="0"/></radialGradient>
-<linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="0.5" stop-color="#a78bfa"/><stop offset="1" stop-color="#34d399"/></linearGradient>
-<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18223a"/><stop offset="1" stop-color="#121a2d"/></linearGradient>
-<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.035"/></pattern>
-<filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.45"/></filter>
-</defs>''',
-f'<rect width="{W}" height="{H}" rx="18" fill="url(#bg)"/><rect width="{W}" height="{H}" rx="18" fill="url(#grid)"/><rect width="{W}" height="{H}" rx="18" fill="url(#glow)"/>',
-# header
-'<g transform="translate(600 34)"><rect x="-74" y="-13" width="148" height="26" rx="13" fill="#3b82f6" fill-opacity="0.15" stroke="#3b82f6" stroke-opacity="0.5"/><text y="5" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" letter-spacing="2.5">BOOT MENU MAP</text></g>',
-'<text x="600" y="88" text-anchor="middle" fill="url(#title)" font-size="36" font-weight="800" letter-spacing="1.5">Rescue + Forensics USB</text>',
-'<text x="600" y="120" text-anchor="middle" fill="#94a3b8" font-size="15">Ventoy 1.1.18  ·  Secure Boot ON  ·  every file hash- or signature-checked</text>',
-]
-cw,ch,gap,x0=265,210,20,40
-for i,(num,title,sub,ic,col,items,tag) in enumerate(cards):
-    x=x0+(i%4)*(cw+gap); y=155+(i//4)*(ch+gap)
+
+stats = [("14", "bootable ISOs"), ("30+", "portable tools"),
+         ("100%", "hash or signature verified"), ("$0", "free and legal, no cracks")]
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;")
+
+
+o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {FONT}>',
+     f'<rect width="{W}" height="{H}" rx="8" fill="{BG}"/>']
+
+# Header: left-aligned, plain white title, thin rule under it.
+x0 = 40
+o.append(f'<text x="{x0}" y="50" fill="{FAINT}" font-size="12" font-weight="600" letter-spacing="2">BOOT MENU MAP</text>')
+o.append(f'<text x="{x0}" y="86" fill="{TEXT}" font-size="30" font-weight="600">Rescue + Forensics USB</text>')
+o.append(f'<text x="{W - x0}" y="86" text-anchor="end" fill="{MUTED}" font-size="14">'
+         f'Ventoy 1.1.18  ·  Secure Boot ON  ·  every file hash- or signature-checked</text>')
+o.append(f'<line x1="{x0}" y1="108" x2="{W - x0}" y2="108" stroke="{LINE}"/>')
+
+# Tiles: 4 x 2 grid, flat, 1px border, thin colored bar on the left.
+cw, ch, gap, top = 265, 200, 20, 132
+for i, (num, title, sub, ic, col, items, tag) in enumerate(cards):
+    x = x0 + (i % 4) * (cw + gap)
+    y = top + (i // 4) * (ch + gap)
     o.append(f'<g transform="translate({x} {y})">')
-    o.append(f'<rect width="{cw}" height="{ch}" rx="16" fill="url(#card)" stroke="{col}" stroke-opacity="0.35" filter="url(#sh)"/>')
-    o.append(f'<rect x="16" y="0" width="{cw-32}" height="3" rx="1.5" fill="{col}"/>')
-    o.append(f'<rect x="{cw-52}" y="12" width="36" height="18" rx="9" fill="{col}" fill-opacity="0.14"/><text x="{cw-34}" y="25" text-anchor="middle" fill="{col}" font-size="11" font-weight="800" letter-spacing="1">{num}</text>')
-    o.append(f'<circle cx="38" cy="52" r="23" fill="{col}" fill-opacity="0.16" stroke="{col}" stroke-opacity="0.6"/>')
-    o.append(f'<g transform="translate(38 52)" fill="{col}" stroke="{col}">{ICON[ic]}</g>')
-    o.append(f'<text x="72" y="50" fill="#f8fafc" font-size="18" font-weight="700">{title}</text>')
-    o.append(f'<text x="72" y="70" fill="#94a3b8" font-size="12.5">{sub}</text>')
-    o.append(f'<line x1="18" y1="92" x2="{cw-18}" y2="92" stroke="#ffffff" stroke-opacity="0.07"/>')
-    for k,it in enumerate(items):
-        yy=116+k*22
-        o.append(f'<circle cx="26" cy="{yy-4.5}" r="3" fill="{col}"/><text x="38" y="{yy}" fill="#e2e8f0" font-size="14">{it.replace("&","&amp;")}</text>')
+    o.append(f'<rect width="{cw}" height="{ch}" rx="6" fill="{CARD}" stroke="{LINE}"/>')
+    o.append(f'<rect x="0" y="0" width="3" height="{ch}" rx="1.5" fill="{col}"/>')
+    o.append(f'<g transform="translate(34 40)" fill="none" stroke="{col}" stroke-width="1.8" '
+             f'stroke-linecap="round" stroke-linejoin="round">{ICON[ic]}</g>')
+    o.append(f'<text x="{cw - 20}" y="34" text-anchor="end" fill="{FAINT}" font-size="13" '
+             f'font-family="Consolas, Menlo, monospace">{num}</text>')
+    o.append(f'<text x="58" y="38" fill="{TEXT}" font-size="17" font-weight="600">{esc(title)}</text>')
+    o.append(f'<text x="58" y="57" fill="{MUTED}" font-size="12.5">{esc(sub)}</text>')
+    o.append(f'<line x1="20" y1="76" x2="{cw - 20}" y2="76" stroke="{LINE}"/>')
+    for k, it in enumerate(items):
+        yy = 102 + k * 22
+        o.append(f'<line x1="22" y1="{yy - 4.5}" x2="28" y2="{yy - 4.5}" stroke="{FAINT}" stroke-width="1.5"/>'
+                 f'<text x="38" y="{yy}" fill="{TEXT}" font-size="14">{esc(it)}</text>')
     if tag:
-        t,tc=tag; tw=len(t)*6.9+22
-        o.append(f'<rect x="18" y="{ch-32}" width="{tw:.0f}" height="20" rx="10" fill="{tc}" fill-opacity="0.15" stroke="{tc}" stroke-opacity="0.55"/><text x="{18+tw/2:.0f}" y="{ch-18}" text-anchor="middle" fill="{tc}" font-size="10.5" font-weight="700" letter-spacing="0.8">{t}</text>')
+        t, tc = tag
+        o.append(f'<line x1="20" y1="{ch - 38}" x2="{cw - 20}" y2="{ch - 38}" stroke="{LINE}"/>')
+        o.append(f'<rect x="22" y="{ch - 24}" width="6" height="6" fill="{tc}"/>'
+                 f'<text x="36" y="{ch - 17}" fill="{tc}" font-size="12" font-weight="600">{esc(t)}</text>')
     o.append('</g>')
-stats=[("14","bootable ISOs","#60a5fa"),("30+","portable tools","#94a3b8"),("100%","hash / signature verified","#34d399"),("$0","free + legal, no cracks","#a78bfa")]
-for i,(big,small,col) in enumerate(stats):
-    x=x0+i*(cw+gap); y=625
-    o.append(f'<g transform="translate({x} {y})"><rect width="{cw}" height="62" rx="14" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.08"/><text x="20" y="41" fill="{col}" font-size="28" font-weight="800">{big}</text><text x="{20+len(big)*17+10}" y="38" fill="#cbd5e1" font-size="14">{small}</text></g>')
+
+# Stats: one plain row, thin dividers, no boxes.
+sy = top + 2 * ch + gap + 36
+o.append(f'<line x1="{x0}" y1="{sy}" x2="{W - x0}" y2="{sy}" stroke="{LINE}"/>')
+for i, (big, small) in enumerate(stats):
+    x = x0 + i * (cw + gap)
+    if i:
+        o.append(f'<line x1="{x - gap / 2}" y1="{sy + 18}" x2="{x - gap / 2}" y2="{sy + 58}" stroke="{LINE}"/>')
+    o.append(f'<text x="{x + 4}" y="{sy + 48}" fill="{TEXT}" font-size="26" font-weight="600">{big}</text>'
+             f'<text x="{x + 12 + len(big) * 16}" y="{sy + 46}" fill="{MUTED}" font-size="13.5">{esc(small)}</text>')
+
 o.append('</svg>')
-open(sys.argv[1],"w",encoding="utf-8").write("\n".join(o))
+open(sys.argv[1], "w", encoding="utf-8").write("\n".join(o))
