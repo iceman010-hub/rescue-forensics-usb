@@ -66,7 +66,7 @@ ShellBagsExplorer · SrumECmd · SumECmd · TimeApp · TimelineExplorer · VSCMo
 | Boot-Repair-Disk | Old; SystemRescue + Windows installer cover it |
 | Super GRUB2 Disk | SourceForge blocks scripts |
 | MemTest86 (Free) | Ships as `.img`; Memtest86+ does the job |
-| ESET SysRescue | Official download returns 404 |
+| ESET SysRescue | ESET discontinued it (End of Life Sept 2023): no download, no virus updates |
 | Tsurugi Linux | Not scriptable; overlaps CAINE + Kali |
 | HWiNFO portable | Site blocks scripts; it's inside Hiren's |
 | Parrot OS | Too big for what it adds over Kali |
