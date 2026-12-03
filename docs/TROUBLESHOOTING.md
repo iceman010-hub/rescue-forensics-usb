@@ -17,7 +17,8 @@ Every problem I actually hit while building this, and the fix.
 - ❌ Typing Linux commands there (`startx`…) won't work:
   `grub>` is the **boot loader**, not Linux. Linux never started.
 
-📷 *Photo wanted: `docs/images/grub-prompt.jpg`*
+![GRUB command line](images/grub-prompt.png)
+*What a `grub>` prompt looks like (old GRUB version, same idea). You're in the boot loader, not Linux. (Screenshot: Krzysztof Burghardt, GPL)*
 
 ### "No bootfile found" in grub2 mode
 - **Cause:** same as above. grub2 mode doesn't get around Secure Boot.

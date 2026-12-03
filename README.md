@@ -10,6 +10,12 @@ repair, backup, disk wipe, RAM test, forensics, OS installers.
 
 ![Boot menu map](docs/images/menu-map.svg)
 
+| CAINE | Kali | Memtest86+ |
+|---|---|---|
+| ![CAINE](docs/images/caine-desktop.jpg) | ![Kali](docs/images/kali-desktop.png) | ![Memtest86+](docs/images/memtest.png) |
+
+*Screenshots from Wikimedia Commons, credits in [docs/images/CREDITS.md](docs/images/CREDITS.md).*
+
 ---
 
 ## 📖 Docs

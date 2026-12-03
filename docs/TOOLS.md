@@ -93,3 +93,13 @@ Imaging is done on the USB. **Analysis** happens on a workstation or VM:
 AXIOM, FTK, Belkasoft X, Cellebrite: thousands of dollars per year.
 Student / academic licenses are usually sold to **schools**, not to individual students.
 Ask your school's cyber department about lab access.
+
+---
+
+## 🖼️ Screenshots
+
+| Clonezilla | Tails |
+|---|---|
+| ![Clonezilla boot menu](images/clonezilla-menu.png) | ![Tails desktop](images/tails-desktop.png) |
+
+More in the main README. Credits: [images/CREDITS.md](images/CREDITS.md).

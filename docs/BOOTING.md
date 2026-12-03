@@ -26,7 +26,8 @@ Turn the PC on and tap the boot-menu key right away:
 | MSI | **F11** |
 | Acer | **F12** |
 
-📷 *Photo wanted: `docs/images/f12-menu.jpg`*
+![One-time boot menu with a USB stick](images/f12-menu.jpg)
+*Example: a Lenovo one-time boot menu. Pick the USB entry. (Photo: Cirosantilli2, CC BY-SA 4.0)*
 
 > 💡 Tap the key every half second from the moment you press power.
 > Holding it down doesn't always work.
@@ -44,7 +45,8 @@ With Secure Boot on, the **first** time Ventoy boots on a PC you see a blue
 4. **Continue** → **Yes** → **Reboot**
 5. Boot the USB again. The Ventoy menu shows up now.
 
-📷 *Photo wanted: `docs/images/mokmanager.jpg`*
+![MokManager enroll key screen](images/mokmanager.png)
+*MokManager "Select Key" screen. Ventoy's looks the same: pick VTOYEFI. (Screenshot: Roderick W. Smith, BSD)*
 
 > ⚠️ The key **stays in that PC's firmware** and tells it to trust Ventoy.
 > Do this on **your own** PCs. On work or client PCs, ask first.
@@ -65,12 +67,13 @@ flowchart TD
     S --> C[File checksum<br/>check the ISO isn't corrupt]
 ```
 
-📷 *Photo wanted: `docs/images/ventoy-menu.jpg`*
+![Ventoy boot menu](images/ventoy-menu.png)
+*Ventoy's menu in list view (older version). Ours uses tree view, so you see the numbered folders first. (Screenshot: Fedkad, GPLv3)*
 
 - **Normal mode** is right 99% of the time.
 - **File checksum** → SHA256 → compare with `ventoy\fetched.json`.
   Good test if an ISO acts weird.
-- **Esc** goes back. In the main menu, **F1** shows help.
+- **Esc** goes back. The bottom row lists the hotkeys (F1–F6).
 
 ---
 
