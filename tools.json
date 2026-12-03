@@ -340,6 +340,27 @@
       "signer": "ZimTech LLC",
       "hash_source": "none published; Authenticode check",
       "extract": "zipdir"
+    },
+    {
+      "name": "Dr.Web LiveDisk 9",
+      "folder": "ISO/06-Antivirus",
+      "url": "https://cdn-download.drweb.com/pub/drweb/livedisk/drweb-livedisk-900-cd.iso",
+      "sha256": "",
+      "checksum_url": "https://cdn-download.drweb.com/pub/drweb/livedisk/drweb-livedisk-900-cd.iso.md5",
+      "refresh": true,
+      "hash_source": "https://free.drweb.com/aid_admin/ (MD5 file next to the ISO)",
+      "note": "rebuilt daily with fresh virus databases: rerun to refresh"
+    },
+    {
+      "name": "Microsoft Safety Scanner",
+      "folder": "Portable/Antivirus",
+      "url": "https://go.microsoft.com/fwlink/?LinkId=212732",
+      "file": "msert.exe",
+      "sha256": "",
+      "signer": "Microsoft",
+      "refresh": true,
+      "hash_source": "https://learn.microsoft.com/defender-endpoint/safety-scanner-download (no hash; Microsoft code signature)",
+      "note": "expires 10 days after download: rerun before use"
     }
   ],
   "manual": [

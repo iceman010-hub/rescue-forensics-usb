@@ -56,8 +56,8 @@ def human(n: float) -> str:
     return f"{n:.1f} TB"
 
 
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
+def sha256_file(path: Path, algo: str = "sha256") -> str:
+    h = hashlib.new(algo)
     with path.open("rb") as f:
         while block := f.read(CHUNK):
             h.update(block)
@@ -111,6 +111,8 @@ def fetch_verified(item: dict) -> Path:
     """Return a cached, hash-verified copy of the item's download."""
     CACHE.mkdir(parents=True, exist_ok=True)
     dest = CACHE / item.get("file", item["url"].rsplit("/", 1)[-1])
+    if item.get("refresh") and dest.exists():
+        dest.unlink()  # rebuilt daily upstream (fresh virus databases): never reuse the cache
     if item.get("manual") and not dest.exists():
         dl = Path.home() / "Downloads" / dest.name
         if not dl.exists():
@@ -125,6 +127,24 @@ def fetch_verified(item: dict) -> Path:
         log(f"    downloading {item['url']}")
         download(item["url"], dest)
     got = sha256_file(dest)
+    if item.get("checksum_url"):
+        # Vendor publishes a checksum file next to a daily-rebuilt download.
+        req = urllib.request.Request(item["checksum_url"], headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=60, context=SSL_CTX) as r:
+            want = r.read(4096).decode("ascii", "replace").split()[0].lower()
+        algo = {32: "md5", 40: "sha1", 64: "sha256"}.get(len(want))
+        if not algo:
+            raise RuntimeError(f"{item['name']}: can't read checksum file {item['checksum_url']}")
+        have = got if algo == "sha256" else sha256_file(dest, algo)
+        if have != want:
+            bad = dest.with_name(dest.name + ".BAD")
+            dest.replace(bad)
+            raise RuntimeError(f"CHECKSUM MISMATCH for {item['name']} ({algo})\n"
+                               f"    expected {want}\n    got      {have}\n"
+                               f"    file moved to {bad} and NOT copied")
+        item["sha256"] = got
+        log(f"    {algo.upper()} OK (vendor checksum file); recorded sha256 {got[:16]}...")
+        return dest
     if not item.get("sha256"):
         # No published hash: rely on the code-signing check after extract.
         if not item.get("signer"):

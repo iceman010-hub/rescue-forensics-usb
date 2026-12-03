@@ -45,6 +45,7 @@ IMAGES = {
     "tiny11*.iso": ("Tiny11 (lite Windows 11)", "Built from Microsoft's ISO. Needs a Windows license."),
     "proxmox-ve_*.iso": ("Proxmox VE installer", "ERASES the target disk."),
     "systemrescue-*.iso": ("SystemRescue (needs Secure Boot OFF)", "Not Secure Boot signed: drops to grub> if SB is on. Use Rescuezilla/CAINE instead."),
+    "drweb-livedisk-*.iso": ("Dr.Web LiveDisk (virus scan)", "Virus databases are from the download date. Rerun fetch.py to refresh."),
     "tails-*.iso": ("Tails (private live OS)", "Private live OS. For real anonymity use a dedicated Tails USB."),
 }
 

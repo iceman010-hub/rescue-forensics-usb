@@ -1,7 +1,7 @@
 # 🧰 Rescue + Forensics USB
 
-One 64 GB USB stick that boots **13 tools**:
-repair, backup, disk wipe, RAM test, forensics, OS installers.
+One 64 GB USB stick that boots **14 tools**:
+repair, backup, disk wipe, RAM test, virus scan, forensics, OS installers.
 
 - ✅ 100% free and legal tools. No cracked software.
 - ✅ Every file from its official source, **checked by SHA256 or code signature**.
@@ -88,12 +88,14 @@ USB (Ventoy, exFAT)
 │   ├── 02-Backup/         Rescuezilla, Clonezilla
 │   ├── 03-Disk/           ShredOS (wipe)
 │   ├── 04-Diagnostics/    Memtest86+
+│   ├── 06-Antivirus/      Dr.Web LiveDisk
 │   ├── 07-Forensics/      PALADIN, CAINE, Kali Linux Live
 │   ├── 08-Install/        Windows 11, Ubuntu, Proxmox VE
 │   └── 09-Live/           SystemRescue (Secure Boot OFF only), Tails
 ├── Portable/              run on a live Windows PC or from Hiren's
 │   ├── Forensics/         Velociraptor, Magnet EDD / Response / RAM Capture,
 │   │                      Zimmerman tools (24), FTK Imager installer
+│   ├── Antivirus/         Microsoft Safety Scanner
 │   ├── Sysadmin/          Sysinternals Suite
 │   ├── Recovery/          TestDisk + PhotoRec
 │   └── Diagnostics/       CrystalDiskInfo

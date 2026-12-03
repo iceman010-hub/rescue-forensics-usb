@@ -22,7 +22,7 @@ cards=[
 ("04","Hardware tests","RAM + drive health","chip","#f59e0b",["Memtest86+","CrystalDiskInfo (portable)"],None),
 ("07","Forensics","Read-only boot","lens","#22c55e",["PALADIN","CAINE","Kali Live · forensic mode"],("READ-ONLY","#22c55e")),
 ("08","Install an OS","Installers","inst","#a78bfa",["Windows 11","Ubuntu Desktop","Proxmox VE"],("ERASES TARGET DISK","#a78bfa")),
-("09","Live systems","Run without installing","live","#ec4899",["Tails · via Tor","SystemRescue"],("SYSTEMRESCUE: SECURE BOOT OFF","#f59e0b")),
+("09","Live systems","Run without installing","live","#ec4899",["Tails · via Tor","SystemRescue","Dr.Web LiveDisk (folder 6)"],("SYSTEMRESCUE: SECURE BOOT OFF","#f59e0b")),
 ("+","Portable tools","Run on a live Windows PC","case","#94a3b8",["Velociraptor · Magnet tools","Zimmerman tools (24)","Sysinternals · TestDisk"],None),
 ]
 o=[f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" {F}>',
@@ -59,7 +59,7 @@ for i,(num,title,sub,ic,col,items,tag) in enumerate(cards):
         t,tc=tag; tw=len(t)*6.9+22
         o.append(f'<rect x="18" y="{ch-32}" width="{tw:.0f}" height="20" rx="10" fill="{tc}" fill-opacity="0.15" stroke="{tc}" stroke-opacity="0.55"/><text x="{18+tw/2:.0f}" y="{ch-18}" text-anchor="middle" fill="{tc}" font-size="10.5" font-weight="700" letter-spacing="0.8">{t}</text>')
     o.append('</g>')
-stats=[("13","bootable ISOs","#60a5fa"),("30+","portable tools","#94a3b8"),("100%","hash / signature verified","#34d399"),("$0","free + legal, no cracks","#a78bfa")]
+stats=[("14","bootable ISOs","#60a5fa"),("30+","portable tools","#94a3b8"),("100%","hash / signature verified","#34d399"),("$0","free + legal, no cracks","#a78bfa")]
 for i,(big,small,col) in enumerate(stats):
     x=x0+i*(cw+gap); y=625
     o.append(f'<g transform="translate({x} {y})"><rect width="{cw}" height="62" rx="14" fill="#ffffff" fill-opacity="0.03" stroke="#ffffff" stroke-opacity="0.08"/><text x="20" y="41" fill="{col}" font-size="28" font-weight="800">{big}</text><text x="{20+len(big)*17+10}" y="38" fill="#cbd5e1" font-size="14">{small}</text></g>')

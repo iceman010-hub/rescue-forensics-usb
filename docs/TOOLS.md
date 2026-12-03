@@ -7,6 +7,7 @@ Legend:
 - 🔒 **SHA256**: the official site publishes a hash; the script checks it.
 - ✍️ **Signature**: no hash published; every `.exe` must be validly signed by the vendor.
 - 🖐️ **Manual**: you download it, the script records its hash.
+- 🔁 **MD5 file**: rebuilt daily, so the script checks the checksum file the vendor publishes next to it.
 
 ---
 
@@ -19,6 +20,7 @@ Legend:
 | 2 | **Clonezilla 3.3.5** | Same job, text menus, faster, more formats | 🔒 | clonezilla.org (NCHC mirror) |
 | 3 | **ShredOS 0.43** | Wipe drives (nwipe). **Destroys data** | 🔒 | github.com/PartialVolume |
 | 4 | **Memtest86+ 9.00** | RAM test | 🔒 | memtest.org |
+| 6 | **Dr.Web LiveDisk 9** | Boot and scan a PC for viruses (free). Rebuilt daily: rerun `fetch.py` for fresh databases | 🔁 MD5 file | free.drweb.com |
 | 7 | **PALADIN 9.4 LTS** | Forensic imaging, write-protected | 🖐️ | sumuri.com ($0 checkout) |
 | 7 | **CAINE 14.0** | Forensic Linux, disks read-only by default | 🔒 | caine-live.net (Parrot mirror, same hash) |
 | 7 | **Kali Linux 2026.3 Live** | Pentest + forensic mode | 🔒 | kali.org (torrent) |
@@ -42,6 +44,7 @@ Run these on a **running** Windows PC, or from inside Hiren's.
 | Forensics | **Magnet Response** | Quick live-response collection | 🖐️ ✍️ |
 | Forensics/Zimmerman | **Eric Zimmerman tools (24)** | Parse Windows artifacts: MFT, registry, event logs, prefetch, shellbags, Amcache… | ✍️ ZimTech LLC |
 | Forensics/Installers-workstation-only | **FTK Imager 8.3** | Disk + RAM imaging. Installer: install on **your** PC, not on evidence | 🖐️ ✍️ |
+| Antivirus | **Microsoft Safety Scanner** | Portable virus scan on a running Windows PC. **Expires 10 days after download** | ✍️ Microsoft |
 | Sysadmin | **Sysinternals Suite** | Process Explorer, Autoruns, TCPView, Procmon… (151 tools) | ✍️ Microsoft |
 | Recovery | **TestDisk + PhotoRec 7.2** | Fix partitions, recover deleted files | 🔒 |
 | Diagnostics | **CrystalDiskInfo 9.9** | Drive health (SMART): Good / Caution / Bad | ✍️ CrystalMark |

@@ -47,6 +47,8 @@ Disk image (PC off):
 Backup / clone a disk:      Rescuezilla
 Wipe a drive:               ShredOS   (DESTROYS DATA, check the serial)
 RAM test:                   Memtest86+ (1 full pass minimum)
+Virus scan (PC off):        6. Antivirus -> Dr.Web LiveDisk
+Virus scan (Windows on):    Portable\Antivirus\msert.exe (expires 10 days after download)
 Partitions / lost files:    Rescuezilla or CAINE -> GParted / testdisk / photorec
 Reset local Windows pwd:    CAINE or SystemRescue -> chntpw  (not BitLocker drives)
 Install Windows / Linux:    8. Install an OS
