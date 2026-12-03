@@ -1,15 +1,14 @@
 """Draws docs/images/menu-map.svg.
 
 Flat, monotone style: one dark background, no gradients, glows or shadows.
-Dyslexia-friendly: 2 columns so text can be big (GitHub shrinks wide images),
-no all-caps, extra line spacing, high contrast.
+Dyslexia-friendly: text a bit bigger than default, no all-caps, extra line spacing, high contrast.
 Color is used only as a thin accent per tile, so you can find each folder fast.
 
 Edit the cards list, then run:  py docs/images/make_menu_map.py docs/images/menu-map.svg
 """
 import sys
 
-W, H = 1000, 1420
+W, H = 1200, 712
 FONT = 'font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif"'
 
 BG = "#0e1014"      # page
@@ -36,7 +35,7 @@ ICON = {
 # (number, title, subtitle, icon, accent, items, tag)  tag = (text, color) or None
 cards = [
     ("01", "Windows toolkit", "WinPE desktop", "win", "#5b8def",
-     ["Hiren's BootCD PE", "Passwords · partitions · recovery"], ("Can write to disks", WARN)),
+     ["Hiren's BootCD PE", "Passwords, disks, recovery"], ("Can write to disks", WARN)),
     ("02", "Backup + clone", "Whole-disk images", "disk", "#4fa9b8",
      ["Rescuezilla", "Clonezilla"], None),
     ("03", "Disk wipe", "Secure erase", "wipe", "#c9625c",
@@ -54,7 +53,7 @@ cards = [
 ]
 
 stats = [("14", "bootable ISOs"), ("30+", "portable tools"),
-         ("100%", "checked by hash or signature"), ("$0", "free and legal, no cracks")]
+         ("100%", "files verified"), ("$0", "free and legal, no cracks")]
 
 
 def esc(s):
@@ -65,47 +64,46 @@ o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox=
      f'<rect width="{W}" height="{H}" rx="8" fill="{BG}"/>']
 
 # Header: left-aligned, plain white title, thin rule under it.
-x0 = 36
-o.append(f'<text x="{x0}" y="62" fill="{TEXT}" font-size="38" font-weight="600">Rescue + Forensics USB: boot menu</text>')
-o.append(f'<text x="{x0}" y="102" fill="{MUTED}" font-size="21">'
+x0 = 40
+o.append(f'<text x="{x0}" y="62" fill="{TEXT}" font-size="32" font-weight="600">Rescue + Forensics USB: boot menu</text>')
+o.append(f'<text x="{W - x0}" y="62" text-anchor="end" fill="{MUTED}" font-size="16">'
          f'Ventoy 1.1.18  ·  Secure Boot ON  ·  every file checked</text>')
-o.append(f'<line x1="{x0}" y1="128" x2="{W - x0}" y2="128" stroke="{LINE}"/>')
+o.append(f'<line x1="{x0}" y1="94" x2="{W - x0}" y2="94" stroke="{LINE}"/>')
 
-# Tiles: 2 x 4 grid, flat, 1px border, thin colored bar on the left.
-cw, ch, gap, top = 452, 262, 24, 156
+# Tiles: 4 x 2 grid, flat, 1px border, thin colored bar on the left.
+cw, ch, gap, top = 265, 220, 20, 120
 for i, (num, title, sub, ic, col, items, tag) in enumerate(cards):
-    x = x0 + (i % 2) * (cw + gap)
-    y = top + (i // 2) * (ch + gap)
+    x = x0 + (i % 4) * (cw + gap)
+    y = top + (i // 4) * (ch + gap)
     o.append(f'<g transform="translate({x} {y})">')
     o.append(f'<rect width="{cw}" height="{ch}" rx="6" fill="{CARD}" stroke="{LINE}"/>')
-    o.append(f'<rect x="0" y="0" width="4" height="{ch}" fill="{col}"/>')
-    o.append(f'<g transform="translate(40 44) scale(1.3)" fill="none" stroke="{col}" stroke-width="1.7" '
+    o.append(f'<rect x="0" y="0" width="3" height="{ch}" fill="{col}"/>')
+    o.append(f'<g transform="translate(34 40) scale(1.05)" fill="none" stroke="{col}" stroke-width="1.8" '
              f'stroke-linecap="round" stroke-linejoin="round">{ICON[ic]}</g>')
-    o.append(f'<text x="{cw - 22}" y="42" text-anchor="end" fill="{FAINT}" font-size="18" '
+    o.append(f'<text x="{cw - 18}" y="36" text-anchor="end" fill="{FAINT}" font-size="14" '
              f'font-family="Consolas, Menlo, monospace">{num}</text>')
-    o.append(f'<text x="74" y="42" fill="{TEXT}" font-size="25" font-weight="600">{esc(title)}</text>')
-    o.append(f'<text x="74" y="68" fill="{MUTED}" font-size="18">{esc(sub)}</text>')
-    o.append(f'<line x1="22" y1="88" x2="{cw - 22}" y2="88" stroke="{LINE}"/>')
+    o.append(f'<text x="60" y="38" fill="{TEXT}" font-size="19" font-weight="600">{esc(title)}</text>')
+    o.append(f'<text x="60" y="59" fill="{MUTED}" font-size="14">{esc(sub)}</text>')
+    o.append(f'<line x1="18" y1="78" x2="{cw - 18}" y2="78" stroke="{LINE}"/>')
     for k, it in enumerate(items):
-        yy = 122 + k * 32
-        o.append(f'<line x1="24" y1="{yy - 7}" x2="32" y2="{yy - 7}" stroke="{FAINT}" stroke-width="2"/>'
-                 f'<text x="44" y="{yy}" fill="{TEXT}" font-size="21">{esc(it)}</text>')
+        yy = 106 + k * 26
+        o.append(f'<line x1="20" y1="{yy - 5}" x2="26" y2="{yy - 5}" stroke="{FAINT}" stroke-width="1.6"/>'
+                 f'<text x="36" y="{yy}" fill="{TEXT}" font-size="16">{esc(it)}</text>')
     if tag:
         t, tc = tag
-        o.append(f'<rect x="24" y="{ch - 31}" width="9" height="9" fill="{tc}"/>'
-                 f'<text x="44" y="{ch - 20}" fill="{tc}" font-size="19" font-weight="600">{esc(t)}</text>')
+        o.append(f'<rect x="20" y="{ch - 27}" width="7" height="7" fill="{tc}"/>'
+                 f'<text x="36" y="{ch - 18}" fill="{tc}" font-size="14" font-weight="600">{esc(t)}</text>')
     o.append('</g>')
 
-# Stats: one plain row, number on top, label under it, thin dividers.
-sy = top + 4 * ch + 3 * gap + 30
-sw = (W - 2 * x0) / 4
+# Stats: one plain row, number then label, thin dividers.
+sy = top + 2 * ch + gap + 30
 o.append(f'<line x1="{x0}" y1="{sy}" x2="{W - x0}" y2="{sy}" stroke="{LINE}"/>')
 for i, (big, small) in enumerate(stats):
-    x = x0 + i * sw
+    x = x0 + i * (cw + gap)
     if i:
-        o.append(f'<line x1="{x}" y1="{sy + 20}" x2="{x}" y2="{sy + 96}" stroke="{LINE}"/>')
-    o.append(f'<text x="{x + sw / 2}" y="{sy + 56}" text-anchor="middle" fill="{TEXT}" font-size="34" font-weight="600">{big}</text>'
-             f'<text x="{x + sw / 2}" y="{sy + 88}" text-anchor="middle" fill="{MUTED}" font-size="17">{esc(small)}</text>')
+        o.append(f'<line x1="{x - gap / 2}" y1="{sy + 18}" x2="{x - gap / 2}" y2="{sy + 58}" stroke="{LINE}"/>')
+    o.append(f'<text x="{x + 4}" y="{sy + 49}" fill="{TEXT}" font-size="27" font-weight="600">{big}</text>'
+             f'<text x="{x + 14 + len(big) * 16.5}" y="{sy + 47}" fill="{MUTED}" font-size="15">{esc(small)}</text>')
 
 o.append('</svg>')
 open(sys.argv[1], "w", encoding="utf-8").write("\n".join(o))
