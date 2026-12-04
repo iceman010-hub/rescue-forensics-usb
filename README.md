@@ -20,6 +20,30 @@ repair, backup, disk wipe, RAM test, virus scan, forensics, OS installers.
 
 ---
 
+## 🚀 Quick start (one click)
+
+1. On GitHub: **Code → Download ZIP**, then unzip it (or `git clone` it).
+2. Plug in a **64 GB or bigger** USB stick.
+3. Double-click **`SETUP.bat`**.
+
+What it does:
+
+| Step | What happens |
+|---|---|
+| Python | Checks for Python 3.10+. Offers to install it with winget if it's missing |
+| USB | Lists **USB drives only** (never the drive Windows runs on). You pick one and type `YES`, then it installs Ventoy (GPT, Secure Boot support on) |
+| Tools | Downloads about **22 GB** from the official sites, checks every hash, copies to the USB, builds the boot menu |
+| By hand | Lists the 5 files no script can get (sign-up forms, torrent, Microsoft link) and where they go |
+
+> ⚠️ **Installing Ventoy erases the USB stick.** If a Ventoy USB is already plugged in,
+> setup reuses it and wipes nothing. Running it again only adds what's missing.
+>
+> 🛡️ Windows may say "Windows protected your PC" because the file came from the internet.
+> Click **More info → Run anyway**. Want to check first? Run `SETUP.bat -DryRun`
+> in a terminal: it shows every step and changes nothing.
+
+---
+
 ## 📖 Docs
 
 | Read this | When |
@@ -159,6 +183,8 @@ Some I'd add on a bigger stick (not on mine):
 
 | File | What it does |
 |---|---|
+| `SETUP.bat` | Double-click: runs `setup.ps1` |
+| `setup.ps1` | One-click setup: Python check → Ventoy install → `fetch.py` → `menu.py` |
 | `tools.json` | Every tool: URL, pinned SHA256, USB folder, signer |
 | `fetch.py` | Download → verify → extract → copy to USB |
 | `add_local.py` | Copy a file you downloaded by hand (or one file out of a zip) |
