@@ -24,9 +24,7 @@ Used under their free licenses. Files were resized only.
 | `paladin-imager.webp` | sumuri.com (PALADIN 32-bit page) | SUMURI LLC | © SUMURI, no license stated |
 | `use-a-device.png` | [Microsoft Learn: Windows RE](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference) | Microsoft | CC BY 4.0 (Microsoft Docs) |
 
-> ⚠️ **Before making this repo public:** the Ventoy and SUMURI images have no stated license.
-> Either get their OK, or swap in your own screenshots (same file names).
-
+> 
 ## Made for this repo
 
 - `menu-map.svg`: drawn for this repo (MIT, like the scripts).
