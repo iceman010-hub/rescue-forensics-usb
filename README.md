@@ -22,7 +22,9 @@ repair, backup, disk wipe, RAM test, virus scan, forensics, OS installers.
 
 ## 🚀 Quick start (one click)
 
-1. Download **`rescue-forensics-usb-vX.Y.Z.zip`** from the [latest release](https://github.com/iceman010-hub/rescue-forensics-usb/releases/latest) and unzip it.
+1. Download **`rescue-forensics-usb-vX.Y.Z.zip`** from the [latest release](https://github.com/iceman010-hub/rescue-forensics-usb/releases/latest).
+   Right-click it → **Properties** → tick **Unblock** → OK. Then right-click → **Extract All**.
+   (Don't run it from inside the zip.)
    (Or `git clone` the repo: same files.)
 2. Plug in a **64 GB or bigger** USB stick.
 3. 🛑 **Turn off Smart App Control** (Windows 11). It blocks Ventoy and the tools.
