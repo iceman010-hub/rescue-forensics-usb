@@ -302,10 +302,19 @@ def main() -> int:
     ap.add_argument("--only", help="substring of item name (case-insensitive)")
     ap.add_argument("--download-only", action="store_true")
     ap.add_argument("--usb", help="drive root, e.g. E:")
+    ap.add_argument("--skip", default="",
+                    help="comma-separated folders to leave out, e.g. ISO/08-Install,Portable")
     args = ap.parse_args()
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     items = manifest["items"]
+    skip = [s.strip().strip("/") for s in args.skip.split(",") if s.strip()]
+    if skip:
+        items = [i for i in items
+                 if not any(i["folder"] == s or i["folder"].startswith(s + "/") for s in skip)]
+        if not items:
+            log("everything was skipped: nothing to do")
+            return 0
     if args.only:
         items = [i for i in items if args.only.lower() in i["name"].lower()]
         if not items:
@@ -330,6 +339,8 @@ def main() -> int:
             if i.get("manual"):
                 log(f"  - {i['name']}: {i['url']}  ({i['manual']}); hash checked by fetch.py")
         for m in manifest.get("manual", []):
+            if any(m["folder"] == s or m["folder"].startswith(s + "/") for s in skip):
+                continue
             log(f"  - {m['name']}: {m['source']}  ({m['why']}) -> {m['folder']}")
         return 0
 

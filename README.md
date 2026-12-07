@@ -38,7 +38,8 @@ What it does:
 |---|---|
 | Python | Checks for Python 3.10+. Offers to install it with winget if it's missing |
 | USB | Lists **USB drives only** (never the drive Windows runs on). You pick one and type `YES`, then it installs Ventoy (GPT, Secure Boot support on) |
-| Tools | Downloads about **22 GB** from the official sites, checks every hash, copies to the USB, builds the boot menu |
+| Choose | **Enter** = everything. **I** = bootable ISOs only, **T** = Windows tools only (about 1.3 GB), **P** = pick categories to skip by their boot menu number (e.g. `8 9 W`) |
+| Tools | Downloads up to **22 GB** from the official sites, checks every hash, copies to the USB, builds the boot menu |
 | By hand | Lists the 5 files no script can get (sign-up forms, torrent, Microsoft link) and where they go |
 
 > ⚠️ **Installing Ventoy erases the USB stick.** If a Ventoy USB is already plugged in,

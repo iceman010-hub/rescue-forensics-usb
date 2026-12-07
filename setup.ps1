@@ -186,14 +186,63 @@ if ($usb) {
 }
 
 # --- 4. tools --------------------------------------------------------------------
-Step '3/4  Download, check and copy the tools (the long part: about 22 GB)'
+Step '3/4  Choose, download, check and copy the tools'
+
+# Categories = the boot menu folders, plus one for all the Windows portable tools.
+function Get-Group($folder) { if ($folder -like 'Portable*') { 'Portable' } else { ($folder -split '/')[0..1] -join '/' } }
+$GroupLabel = @{
+    'ISO/01-WinPE' = 'Windows toolkit (boots)';   'ISO/02-Backup' = 'Backup + clone (boots)'
+    'ISO/03-Disk' = 'Disk wipe (boots)';          'ISO/04-Diagnostics' = 'Hardware tests (boots)'
+    'ISO/06-Antivirus' = 'Antivirus (boots)';     'ISO/07-Forensics' = 'Forensics (boots)'
+    'ISO/08-Install' = 'Install an OS (boots)';   'ISO/09-Live' = 'Live systems (boots)'
+    'Portable' = 'Windows tools (run inside Windows, small)'
+}
+$Groups = @($Manifest.items | Group-Object { Get-Group $_.folder } | Sort-Object Name)
+$isoGroups = @($Groups.Name | Where-Object { $_ -ne 'Portable' })
+
+Say 'What should go on the USB?'
+Say '  [A] Everything, about 22 GB   (just press Enter)'
+Say '  [I] Bootable ISOs only'
+Say '  [T] Windows tools only (small, nothing to boot)'
+Say '  [P] Pick categories'
+$Skip = @()
+switch ((Read-Host 'Your choice').Trim().ToUpper()) {
+    'I' { $Skip = @('Portable') }
+    'T' { $Skip = $isoGroups }
+    'P' {
+        # Keys match the USB boot menu numbers (ISO/07-Forensics -> 7); W = Windows tools
+        $keys = @{}
+        foreach ($g in $Groups) {
+            $key = if ($g.Name -eq 'Portable') { 'W' } else { "$([int](($g.Name -split '/')[1] -replace '-.*'))" }
+            $keys[$key] = $g.Name
+            $names = @($g.Group.name)
+            $list = if ($names.Count -gt 4) { ($names[0..2] -join ', ') + ", +$($names.Count - 3) more" } else { $names -join ', ' }
+            $label = if ($GroupLabel[$g.Name]) { $GroupLabel[$g.Name] } else { $g.Name }
+            Say ("  {0}. {1}: {2}" -f $key, $label, $list)
+        }
+        foreach ($tok in ((Read-Host 'Type what to SKIP, with spaces, e.g. 8 9 W (Enter = keep all)') -split '[\s,]+' | Where-Object { $_ })) {
+            $k = $tok.ToUpper().TrimStart('0')
+            if ($keys.ContainsKey($k)) { $Skip += $keys[$k] }
+            else { Say "  Ignored '$tok' (not in the list)" 'Yellow' }
+        }
+    }
+}
+$Skip = @($Skip | Select-Object -Unique)
+if ($Skip.Count -ge $Groups.Count) { Stop-Setup 'Everything was skipped, so there is nothing to copy. Run SETUP.bat again and pick something.' }
+$SkipArgs = @()
+if ($Skip) {
+    Say ('Skipping: ' + (($Skip | ForEach-Object { if ($GroupLabel[$_]) { $GroupLabel[$_] } else { $_ } }) -join '; ')) 'Yellow'
+    $SkipArgs = @('--skip', ($Skip -join ','))
+} else { Say 'Getting everything.' 'Green' }
+function Test-Skipped($folder) { $Skip -contains (Get-Group $folder) }
+
 Push-Location $Here
 try {
     if ($DryRun -or -not $usb) {
-        Say "Would run: $Py fetch.py --usb <USB>, then $Py menu.py --usb <USB>" 'Yellow'
-        & $Py fetch.py --list
+        Say "Would run: $Py fetch.py --usb <USB> $SkipArgs, then $Py menu.py --usb <USB>" 'Yellow'
+        & $Py fetch.py --list @SkipArgs
     } else {
-        & $Py fetch.py --usb $usb
+        & $Py fetch.py --usb $usb @SkipArgs
         $fetchFailed = $LASTEXITCODE -ne 0
         & $Py menu.py --usb $usb
         Copy-Item -LiteralPath (Join-Path $Here 'usb-README.txt') -Destination "$usb\README.txt" -Force
@@ -204,9 +253,12 @@ try {
 # --- 5. by hand ------------------------------------------------------------------
 Step '4/4  Files you download by hand'
 Say 'These need a sign-up form, a torrent, or a Microsoft download page, so no script can fetch them:'
-foreach ($m in $Manifest.manual) { Say "  - $($m.name): $($m.source)  -> copy to USB\$($m.folder -replace '/', '\')" }
+foreach ($m in $Manifest.manual) {
+    if (Test-Skipped $m.folder) { continue }
+    Say "  - $($m.name): $($m.source)  -> copy to USB\$($m.folder -replace '/', '\')"
+}
 foreach ($i in $Manifest.items) {
-    if ($i.manual) { Say "  - $($i.name): $($i.url)  -> save the ISO to your Downloads folder (setup checks its hash and copies it)" }
+    if ($i.manual -and -not (Test-Skipped $i.folder)) { Say "  - $($i.name): $($i.url)  -> save the ISO to your Downloads folder (setup checks its hash and copies it)" }
 }
 Say 'Then double-click SETUP.bat again: it adds them to the boot menu.'
 Say 'Running it again is safe: the USB is reused and only new files are copied.'
