@@ -22,7 +22,30 @@ $Cache = Join-Path $Here 'downloads\cache'
 
 function Say($msg, $color = 'Gray') { Write-Host $msg -ForegroundColor $color }
 function Step($msg) { Write-Host ''; Write-Host "== $msg" -ForegroundColor White }
-function Close-Setup($code) { if ($Elevated) { Read-Host 'Press Enter to close' | Out-Null }; exit $code }
+# A click in the window turns on QuickEdit "Select" mode, which freezes the script at its next
+# output line until Esc is pressed. Turn QuickEdit off while setup runs; put it back at the end.
+Add-Type -Namespace RescueUsb -Name Con -MemberDefinition @'
+[DllImport("kernel32.dll")] public static extern IntPtr GetStdHandle(int h);
+[DllImport("kernel32.dll")] public static extern bool GetConsoleMode(IntPtr h, out uint m);
+[DllImport("kernel32.dll")] public static extern bool SetConsoleMode(IntPtr h, uint m);
+'@
+$script:OldConsoleMode = $null
+function Disable-QuickEdit {
+    $h = [RescueUsb.Con]::GetStdHandle(-10)  # console input
+    $m = [uint32]0
+    if ([RescueUsb.Con]::GetConsoleMode($h, [ref]$m)) {
+        $script:OldConsoleMode = $m
+        # clear ENABLE_QUICK_EDIT_MODE (0x40), set ENABLE_EXTENDED_FLAGS (0x80) so the change sticks
+        [void][RescueUsb.Con]::SetConsoleMode($h, (($m -band (-bnot [uint32]0x40)) -bor 0x80))
+    }
+}
+function Restore-QuickEdit {
+    if ($null -ne $script:OldConsoleMode) {
+        [void][RescueUsb.Con]::SetConsoleMode([RescueUsb.Con]::GetStdHandle(-10), $script:OldConsoleMode)
+    }
+}
+
+function Close-Setup($code) { Restore-QuickEdit; if ($Elevated) { Read-Host 'Press Enter to close' | Out-Null }; exit $code }
 function Stop-Setup($msg) { Say "STOPPED: $msg" 'Red'; Close-Setup 1 }
 function Ask-YesNo($q) { (Read-Host "$q [y/N]") -match '^(y|yes)$' }
 
@@ -38,6 +61,7 @@ if (-not $isAdmin -and -not $DryRun) {
     exit 0
 }
 
+Disable-QuickEdit
 Say 'Rescue + forensics USB setup' 'White'
 Say 'Every tool comes from its official site and is checked against a pinned SHA256.'
 if ($DryRun) { Say 'DRY RUN: nothing will be wiped or copied.' 'Yellow' }
