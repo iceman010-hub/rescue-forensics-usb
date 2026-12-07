@@ -237,6 +237,24 @@ def tree_size(p: Path) -> int:
     return p.stat().st_size if p.is_file() else sum(f.stat().st_size for f in p.rglob("*") if f.is_file())
 
 
+def copy_with_progress(src: Path, dst: Path) -> None:
+    """Copy one file, printing progress every 10 s so a slow USB doesn't look frozen."""
+    total = src.stat().st_size
+    done, last, start = 0, time.time(), time.time()
+    with src.open("rb") as fi, dst.open("wb") as fo:
+        while block := fi.read(CHUNK * 8):
+            fo.write(block)
+            done += len(block)
+            now = time.time()
+            if now - last > 10:
+                rate = done / max(now - start, 1)
+                log(f"    {done * 100 / total:5.1f}% {human(done)} @ {human(rate)}/s")
+                last = now
+        fo.flush()
+        os.fsync(fo.fileno())  # make sure it's really on the USB, not just in the write cache
+    shutil.copystat(src, dst)
+
+
 def copy_to_usb(item: dict, src: Path, usb: Path, state: dict) -> None:
     target = usb / item["folder"] / src.name
     key = f"{item['folder']}/{src.name}"
@@ -257,7 +275,7 @@ def copy_to_usb(item: dict, src: Path, usb: Path, state: dict) -> None:
         if target.exists():
             shutil.rmtree(target)
     else:
-        shutil.copyfile(src, tmp)
+        copy_with_progress(src, tmp)
     tmp.replace(target)
     if tree_size(target) != tree_size(src):
         raise RuntimeError(f"size mismatch after copy: {target}")
