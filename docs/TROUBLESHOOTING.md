@@ -4,6 +4,19 @@ Every problem I actually hit while building this, and the fix.
 
 ---
 
+## 🛠️ Setup (`SETUP.bat`)
+
+### Smart App Control blocks setup
+- **Cause:** Windows 11 Smart App Control blocks apps without a known signature. `Ventoy2Disk.exe`
+  and several tools are unsigned, so it blocks them. `SETUP.bat` checks for this first and stops
+  before changing anything.
+- **Fix:** Start → type **Smart App Control** → pick **Off** → run `SETUP.bat` again.
+- **After:** turn it back **On** the same way. Current Windows 11 (25H2/26H2, updated) allows this
+  in one click. Older builds needed a Windows reset to turn it back on, so check you're up to date.
+  "Evaluation" mode can't come back once it's off.
+
+---
+
 ## 🔌 Booting
 
 ### F12 menu doesn't list the USB
